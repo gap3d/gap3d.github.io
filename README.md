@@ -14,10 +14,8 @@ This repository hosts the official GAP3D project website.
 
 ```bibtex
 @article{lee2027gap3d,
-  author  = {Lee, Hongjung and Choy, Jaegoo and
-             Jun, Howoong and Oh, Jeongwoo and Oh, Songhwai},
-  title   = {{GAP3D}: Geometry-Aware Adaptive Planar
-             Representations for {3D} Occupancy Prediction},
+  author  = {Lee, Hongjung and Choy, Jaegoo and Jun, Howoong and Oh, Jeongwoo and Oh, Songhwai},
+  title   = {{GAP3D}: Geometry-Aware Adaptive Planar Representations for {3D} Occupancy Prediction},
   journal = {IEEE Robotics and Automation Letters},
   year    = {2027},
   volume  = {12},
