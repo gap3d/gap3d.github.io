@@ -69,8 +69,6 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);fon
 @media(max-width:720px){main{padding:0 20px 36px}header{padding:39px 0 27px}.authors{font-size:16px}.affiliation,.venue{font-size:14px}.authors span{margin:0 4px}nav{gap:16px}section{margin-top:42px}h2{font-size:25px}.method-copy,.two-col{grid-template-columns:1fr;gap:18px}.flow{grid-template-columns:1fr;gap:5px}.flow-arrow{transform:rotate(90deg)}.flow-item{min-height:0;padding:15px}.metric{padding:17px 6px}.metric strong{font-size:26px}.metric span{font-size:12px}th,td{padding:9px 10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="assets/explorer.css">
-<script defer src="assets/explorer.js"></script>
 </head>
 <body>
 <main>
@@ -83,7 +81,7 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);fon
 <a class="action" href="https://doi.org/10.1109/LRA.2026.3752257"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 2h8l4 4v16H6zM14 2v5h5M9 12h6m-6 4h6"/></svg>Paper</a>
 <a class="action secondary" href="#bibtex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 5H7a2 2 0 0 0-2 2v3l-2 2 2 2v3a2 2 0 0 0 2 2h3m4-14h3a2 2 0 0 1 2 2v3l2 2-2 2v3a2 2 0 0 1-2 2h-3"/></svg>BibTeX</a>
 </div>
-<nav aria-label="Page sections"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#concept-demo">Interactive Demo</a><a href="#results">Results</a><a href="#analysis">Analysis</a></nav>
+<nav aria-label="Page sections"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#qualitative">Qualitative</a><a href="#results">Results</a></nav>
 </header>
 <figure class="hero" id="teaser">
 <img class="initial" id="teaser-image" src="assets/gap3d.webp" alt="Four adaptive feature planes follow the geometry of a driving scene, varying in height over trees, vehicles, and an overpass." width="632" height="414" fetchpriority="high">
@@ -107,13 +105,13 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);fon
 <div><h3>Geometry-aware splatting</h3><p>Each adaptive feature contributes to voxel heights according to its learned position and vertical spread. Normalizing Gaussian affinities across planes preserves the learned spatial support and provides a differentiable mapping to the dense prediction volume.</p></div>
 </div>
 </section>
-<section id="concept-demo">
-<h2>Interactive Adaptive Plane Explorer</h2>
-<div class="body-copy"><p>Explore how spatially varying feature anchors and Gaussian spreads determine the contributions of adaptive planes to the dense voxel representation. Select a scene and a horizontal location to inspect the ordered heights, occupied geometry, and vertical splatting weights.</p></div>
-<div id="gx-explorer" class="gx-explorer"><noscript>Enable JavaScript to explore the illustrative geometry and splatting weights.</noscript></div>
+<section id="qualitative">
+<h2>Qualitative Results</h2>
+<div class="body-copy"><p>The learned height fields vary across the horizontal grid, with different planes occupying distinct vertical ranges. In the example presented in the paper, GAP3D recovers a pedestrian missed by STCOcc while maintaining the surrounding scene structure.</p></div>
+<figure class="figure optional-figure" hidden><img src="assets/qualitative.webp" alt="Surround-view camera inputs, ground-truth occupancy, STCOcc and GAP3D predictions, and four learned adaptive plane height maps." loading="lazy" onload="this.parentElement.hidden=false"><figcaption>Qualitative comparison with STCOcc and visualization of the learned plane-height fields on Occ3D-nuScenes.</figcaption></figure>
 </section>
 <section id="results">
-<h2>Experimental Results</h2>
+<h2>Quantitative Results</h2>
 <div class="body-copy"><p>GAP3D is evaluated on three camera-based occupancy benchmarks. On Occ3D-nuScenes, the eight-frame model exceeds the compared methods in RayIoU while maintaining moderate inference memory and throughput.</p></div>
 <div class="metric-row" aria-label="Occ3D-nuScenes main results">
 <div class="metric"><strong>42.8</strong><span>RayIoU (%)</span></div>
@@ -132,12 +130,8 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);fon
 <div class="table-wrap"><table><caption>SurroundOcc</caption><thead><tr><th>Method</th><th>IoU (%)</th><th>mIoU (%)</th></tr></thead><tbody><tr><td>GaussianFormer-2</td><td>31.74</td><td>20.82</td></tr><tr><td>Inverse++</td><td>31.73</td><td>20.91</td></tr><tr class="ours"><td>GAP3D</td><td>37.17</td><td>24.37</td></tr></tbody></table></div>
 <div class="table-wrap"><table><caption>OpenOccupancy</caption><thead><tr><th>Method</th><th>IoU (%)</th><th>mIoU (%)</th></tr></thead><tbody><tr><td>C-CONet</td><td>20.1</td><td>12.8</td></tr><tr><td>SparseOcc-Tang</td><td>21.8</td><td>14.1</td></tr><tr class="ours"><td>GAP3D</td><td>28.0</td><td>16.0</td></tr></tbody></table></div>
 </div>
-<h3 style="text-align:center;margin:37px auto 14px">Qualitative results</h3>
-<div class="body-copy"><p>The learned height fields vary across the horizontal grid, with different planes occupying distinct vertical ranges. In the example presented in the paper, GAP3D recovers a pedestrian missed by STCOcc while maintaining the surrounding scene structure.</p></div>
-<figure class="figure optional-figure" hidden><img src="assets/qualitative.webp" alt="Surround-view camera inputs, ground-truth occupancy, STCOcc and GAP3D predictions, and four learned adaptive plane height maps." loading="lazy" onload="this.parentElement.hidden=false"><figcaption>Qualitative comparison with STCOcc and visualization of the learned plane-height fields on Occ3D-nuScenes.</figcaption></figure>
-</section>
-<section id="analysis">
-<h2>Analysis</h2>
+<div id="analysis" style="margin-top:38px">
+<h3 style="text-align:center;margin-bottom:14px">Representation Analysis</h3>
 <div class="body-copy"><p>Adaptive placement brings the intermediate feature support closer to occupied geometry without increasing the number of horizontal grid cells. Controlled ablations further isolate the effects of adaptive placement and geometry-aware splatting under a matched training setup.</p></div>
 <div class="two-col">
 <div class="table-wrap"><table><caption>Vertical geometry coverage</caption><thead><tr><th>Representation</th><th>Distance (m) &darr;</th></tr></thead><tbody><tr><td>Uniform fixed planes</td><td>0.488</td></tr><tr><td>K-means fixed planes</td><td>0.339</td></tr><tr class="ours"><td>Adaptive planes</td><td>0.283</td></tr></tbody></table></div>
@@ -145,6 +139,7 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);fon
 </div>
 <p class="table-note">Geometry coverage is the mean vertical distance from a camera-visible occupied ground-truth voxel to the closest query plane at the corresponding horizontal location, across hierarchy levels.</p>
 <figure class="figure optional-figure" hidden style="max-width:660px"><img src="assets/efficiency.webp" alt="Accuracy-efficiency trade-off for varying numbers of adaptive planes." loading="lazy" onload="this.parentElement.hidden=false"><figcaption>Accuracy–efficiency trade-off with the number of adaptive planes. All variants in this experiment use a matched 12-epoch training schedule.</figcaption></figure>
+</div>
 </section>
 <section id="bibtex" class="text-section">
 <div class="citation-head"><h2>BibTeX</h2><button class="copy" type="button" id="copy-bibtex">Copy</button></div>
