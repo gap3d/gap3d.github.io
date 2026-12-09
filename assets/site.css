@@ -26,6 +26,7 @@ video{width:100%;background:#fff}
 .overview h2,.method h2{margin-bottom:16px}
 .method img{width:100%}
 .method figure>a{display:block}
+.method figcaption{max-width:880px;margin:16px auto 0;text-align:left;color:var(--body);font-size:1rem;line-height:1.65}
 .overview-teaser video{aspect-ratio:60/19}
 figcaption{margin:9px auto 0;max-width:960px;color:var(--muted);font-size:13px;line-height:1.55;text-align:center}
 /* Keep the scene gallery within its parent Results panel. */

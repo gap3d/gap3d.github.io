@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gap3d.github.io/assets/fig2_framework.webp">
 <link rel="canonical" href="https://gap3d.github.io/">
-<link rel="stylesheet" href="assets/site.css?v=20261210-sections">
+<link rel="stylesheet" href="assets/site.css?v=20261210-method">
 <title>GAP3D — Geometry-Aware Adaptive Planar Representations</title>
 </head>
 <body>
@@ -64,7 +64,7 @@
     <a href="assets/fig2_framework.webp" aria-label="Open Figure 2 at full resolution">
       <img src="assets/fig2_framework.webp" width="1916" height="821" loading="lazy" alt="Four ordered plane heights are predicted at each horizontal location. Gaussian weights along the vertical axis combine their features at each voxel.">
     </a>
-    <figcaption>Starting at the bottom of each BEV column, GAP3D places each plane a learned fraction of the way toward the upper height limit. Each voxel combines the four plane features using Gaussian weights determined by the planes’ heights and vertical spreads.</figcaption>
+    <figcaption><strong>Adaptive plane placement</strong> builds four feature planes from the bottom up. At each horizontal location, image features sampled at one plane help predict how far above it to place the next. For each voxel in the same column, <strong>geometry-aware splatting</strong> combines the four features using Gaussian weights centered at the plane heights, each with a learned vertical spread.</figcaption>
   </figure>
 </section>
 
@@ -134,7 +134,9 @@
 }</pre>
 </section>
 
-<footer>Seoul National University &nbsp;·&nbsp; Sequor Robotics &nbsp;·&nbsp; <a href="https://doi.org/10.1109/LRA.2026.3752257">IEEE RA-L 2027</a></footer>
+<footer>Seoul National University &nbsp;·&nbsp; Sequor Robotics &nbsp;·&nbsp; <a href="https://doi.org/10.1109/LRA.2026.3752257">IEEE RA-L 2027</a><br>
+  Website layout inspired by the <a href="https://d4rt-paper.github.io/">D4RT project page</a>.
+</footer>
 </main>
 <script defer src="assets/site.js?v=20261209-gt64-jarvis"></script>
 </body>
