@@ -30,8 +30,7 @@ the height maps in the main video, with display metadata updated in the registry
 
 `scripts/pipeline/render_pipeline.py` reproduces the explanatory animation from
 the included paper figure. It requires Python with NumPy and Pillow, and FFmpeg.
-The inputs and final occupancy are exact paper-image crops. Intermediate geometry
-and timing are illustrative. The four panels connect camera images, learned plane heights at a selected horizontal location,
+The inputs and final occupancy are exact paper-image crops. Surface shapes approximate the four learned height maps in Fig. 3(f1–f4), sampled on a shared grid. The Gaussian spreads and timing are illustrative. The four panels connect camera images, learned plane heights at a selected horizontal location,
 normalized splatting weights at that location, and the final semantic occupancy.
 
 ```bash

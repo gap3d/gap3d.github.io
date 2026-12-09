@@ -10,7 +10,6 @@ Run: python render_pipeline.py --stills | --video
 """
 from pathlib import Path
 import argparse
-import math
 import subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -91,36 +90,82 @@ class Canvas:
         return self.im.resize((W,H),Image.Resampling.LANCZOS)
 
 
-def height(k,u,v):
-    # Ordered, bounded illustrative fields. Adjacent surfaces cannot intersect.
-    base=[.35,1.25,2.2,3.15][k]
-    return base + .16*math.sin(2.2*math.pi*u+.45*k)*math.cos(1.1*math.pi*v) + .16*u*v
+GRID_CELLS = 16
+# Use the common, unobstructed part of Fig. 3(f1–f4), below the title boxes.
+# Coordinates are pixels in the original paper graphic. v increases toward the ego vehicle.
+MAP_LEFT = (466, 880, 1295, 1710)
+MAP_Y = (918, 1228)
+BAR_TOP, BAR_BOTTOM, BAR_X = 852, 1237, 2108
 
 
-COLUMN = (.64, .42)
-Z_TOP = 3.7
-CENTERS = np.array([height(k, *COLUMN) / Z_TOP for k in range(4)])
+def paper_height_fields():
+    """Read contour bands on the printed color scale and average them onto a shared lattice."""
+    rgb = np.asarray(PAPER)
+    column = rgb[BAR_TOP:BAR_BOTTOM + 1, BAR_X]
+    colors, counts = np.unique(column, axis=0, return_counts=True)
+    bands = []
+    for color in colors[counts >= 6]:  # Ignore antialiasing at band boundaries.
+        rows = np.flatnonzero(np.all(column == color, axis=1))
+        bands.append((color, 1.0 - rows.mean() / (BAR_BOTTOM - BAR_TOP)))
+
+    fields = []
+    size = (GRID_CELLS + 1, GRID_CELLS + 1)
+    for left in MAP_LEFT:
+        area = rgb[MAP_Y[0]:MAP_Y[1], left + 5:left + 380]
+        sums = np.zeros(area.shape[:2], dtype=np.float32)
+        valid = np.zeros_like(sums)
+        for color, height in bands:
+            mask = np.all(area == color, axis=-1)
+            sums[mask] = height
+            valid[mask] = 1
+        # The ratio excludes contour ink and text instead of treating them as heights.
+        total = np.asarray(Image.fromarray(sums).resize(size, Image.Resampling.BOX))
+        coverage = np.asarray(Image.fromarray(valid).resize(size, Image.Resampling.BOX))
+        if coverage.min() < .3:
+            raise ValueError("Insufficient height-map colors in a mesh cell")
+        # Smooth one mesh cell across the printed contour-band steps.
+        field = total / coverage
+        for axis in (0, 1):
+            pad = [(0, 0), (0, 0)]
+            pad[axis] = (1, 1)
+            padded = np.pad(field, pad, mode='edge')
+            field = np.apply_along_axis(lambda a: np.convolve(a, [.25, .5, .25], 'valid'), axis, padded)
+        fields.append(field)
+    fields = np.stack(fields)  # [plane, v, u], normalized to the common vertical extent.
+    if np.any(np.diff(fields, axis=0) <= 0):
+        raise ValueError("The four sampled height fields must stay vertically ordered")
+    return fields
+
+
+FIELDS = paper_height_fields()
+COLUMN_U, COLUMN_V = 12, 13
+CENTERS = FIELDS[:, COLUMN_V, COLUMN_U].astype(float)
 SPREADS = np.array([.10, .115, .13, .105])
 
 
 def project(u, v, z):
-    return (644 + (u-v)*200, 465 + (u+v-1)*42 - z*93)
+    return (644 + (u-v)*200, 534 + (u+v-1)*42 - z*457)
 
 
 def mesh(c, k, emphasis):
     color = COLORS[k]
-    n = 11
-    grid = [[project(i/n, j/n, height(k, i/n, j/n)) for j in range(n+1)]
-            for i in range(n+1)]
-    edge = grid[0] + [row[-1] for row in grid[1:]] + grid[-1][-2::-1] + [
-        row[0] for row in grid[-2:0:-1]]
-    c.poly(edge, blend(color, .47 + .20*emphasis))
-    for row in grid:
-        c.line(row, blend(color, .74 + .13*emphasis), 1.15)
-    for column in zip(*grid):
-        c.line(column, blend(color, .74 + .13*emphasis), 1.15)
-    c.line(edge + edge[:1], blend(color, .96), 2.6)
-    x, y = grid[0][-1]
+    heights = FIELDS[k]
+    n = GRID_CELLS
+    grid = [[project(i/n, j/n, heights[j, i]) for i in range(n+1)] for j in range(n+1)]
+    ink = blend(color, .72 + .16*emphasis)
+    rim = blend(color, .96)
+    for depth in range(2*n-1):
+        for j in range(max(0, depth-n+1), min(n-1, depth)+1):
+            i = depth-j
+            corners = [grid[j][i], grid[j][i+1], grid[j+1][i+1], grid[j+1][i]]
+            slope = n * (heights[j+1, i+1] - heights[j, i])
+            shade = float(np.clip(.54 + .17*emphasis + .13*slope, .40, .84))
+            c.poly(corners, blend(color, shade), ink, .9)
+            for boundary, a, b in ((j == 0, 0, 1), (i == n-1, 1, 2),
+                                   (j == n-1, 2, 3), (i == 0, 3, 0)):
+                if boundary:
+                    c.line([corners[a], corners[b]], rim, 2)
+    x, y = grid[-1][0]
     c.text((x-10, y-9), f'P{k+1}', 21, color, True, anchor='ra')
 
 
@@ -136,12 +181,12 @@ def draw_images(c):
 
 def draw_planes(c, t):
     for u in np.linspace(0, 1, 9):
-        c.line([project(u, 0, 0), project(u, 1, 0)], RULE, 1)
+        c.line([project(u, 0, .15), project(u, 1, .15)], RULE, 1)
     for v in np.linspace(0, 1, 9):
-        c.line([project(0, v, 0), project(1, v, 0)], RULE, 1)
+        c.line([project(0, v, .15), project(1, v, .15)], RULE, 1)
     for k in range(4):
         mesh(c, k, amount(t, .25 + k*.35, .50))
-    pts = [project(*COLUMN, height(k, *COLUMN)) for k in range(4)]
+    pts = [project(COLUMN_U/GRID_CELLS, COLUMN_V/GRID_CELLS, z) for z in CENTERS]
     highlight = .54 + .46*amount(t, 1.8, .6)
     c.line(pts, 'white', 7)
     c.line(pts, blend(INK, highlight), 2.5)

@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gap3d.github.io/assets/fig2_framework.webp">
 <link rel="canonical" href="https://gap3d.github.io/">
-<link rel="stylesheet" href="assets/site.css?v=20261209-scene-picker">
+<link rel="stylesheet" href="assets/site.css?v=20261209-abstract">
 <title>GAP3D — Geometry-Aware Adaptive Planar Representations</title>
 </head>
 <body>
@@ -28,19 +28,25 @@
   <p class="venue">IEEE Robotics and Automation Letters (RA-L), 2027</p>
   <nav class="hero-actions" aria-label="Paper resources">
     <a class="button primary" href="https://doi.org/10.1109/LRA.2026.3752257">Paper</a>
+    <a class="button" href="#abstract">Abstract</a>
     <a class="button" href="#bibtex">BibTeX</a>
   </nav>
 </header>
 
 <figure class="overview-teaser" id="overview">
-  <video id="pipeline-teaser" autoplay muted loop playsinline controls preload="metadata" poster="assets/video/gap3d-pipeline-poster.png?v=20261209-four-panels" width="1920" height="608" aria-label="GAP3D overview showing camera images, four learned planes, height-dependent splatting weights, and semantic occupancy">
-    <source src="assets/video/gap3d-pipeline.mp4?v=20261209-four-panels" type="video/mp4">
+  <video id="pipeline-teaser" autoplay muted loop playsinline controls preload="metadata" poster="assets/video/gap3d-pipeline-poster.png?v=20261209-height-maps" width="1920" height="608" aria-label="GAP3D overview showing camera images, four learned planes, height-dependent splatting weights, and semantic occupancy">
+    <source src="assets/video/gap3d-pipeline.mp4?v=20261209-height-maps" type="video/mp4">
     <a href="assets/video/gap3d-pipeline.mp4">Watch the GAP3D pipeline animation.</a>
   </video>
-  <figcaption>At one horizontal location, the four colored points mark the learned plane heights. The curves show how much each plane contributes to a voxel at each height. The planes and curves are illustrative. Camera images and occupancy prediction are from the paper.</figcaption>
+  <figcaption>At one horizontal location, the four colored points mark the learned plane heights. The curves show how much each plane contributes to a voxel at each height. The surfaces approximate the four height maps in Fig. 3. Splatting weights are illustrative.</figcaption>
 </figure>
 
-<p class="overview-text" id="abstract"><strong>GAP3D learns where to place features in 3D.</strong> At each point on a regular horizontal grid, GAP3D predicts four heights and gathers image features there. Geometry-aware splatting combines the plane features at each voxel height using weights determined by the learned heights and vertical spreads. The resulting voxel features are used to predict semantic occupancy.</p>
+<section class="paper-abstract" id="abstract" aria-labelledby="abstract-title">
+  <h2 id="abstract-title">Abstract</h2>
+  <p>Reliable 3D occupancy prediction is essential for mobile robots and autonomous vehicles, where navigation and collision avoidance require reasoning about occupied and free space in the surrounding environment. Existing methods typically use dense voxel grids, compact feature maps, or sparse 3D representations, but driving scenes exhibit strongly non-uniform geometry along the vertical axis.</p>
+  <p>We propose Geometry-Aware Adaptive Planar Representations (GAP3D), a structured representation that preserves regular horizontal coverage while adapting its vertical feature support to the observed scene. GAP3D constructs a small set of adaptive planes whose heights vary with the observed scene geometry, allowing vertical feature support to be allocated where it is most informative. Geometry-aware splatting then maps the resulting plane features into a fixed dense occupancy volume using Gaussian weights determined by their learned heights and spreads. This enables the intermediate representation to redistribute its limited vertical support according to scene geometry while retaining regular horizontal structure.</p>
+  <p>GAP3D achieves 42.8 RayIoU on Occ3D-nuScenes at 9.0 FPS on an NVIDIA A100, outperforming the compared methods, and obtains strong results on SurroundOcc and OpenOccupancy. Controlled ablations further isolate the contributions of adaptive plane placement and geometry-aware splatting.</p>
+</section>
 
 <section id="visualizations" aria-labelledby="visualizations-title">
   <div class="section-header">
