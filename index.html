@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gap3d.github.io/assets/fig2_framework.webp">
 <link rel="canonical" href="https://gap3d.github.io/">
-<link rel="stylesheet" href="assets/site.css?v=20261209-scenes-animation">
+<link rel="stylesheet" href="assets/site.css?v=20261209-simple">
 <title>GAP3D — Geometry-Aware Adaptive Planar Representations</title>
 </head>
 <body>
@@ -26,213 +26,100 @@
   </div>
   <p class="affiliation">Seoul National University &nbsp;·&nbsp; Sequor Robotics</p>
   <p class="venue">IEEE Robotics and Automation Letters (RA-L), 2027</p>
-  <div class="hero-actions">
-    <a class="btn primary" href="https://doi.org/10.1109/LRA.2026.3752257">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 2h8l4 4v16H6zM14 2v5h5M9 12h6m-6 4h6"/></svg>Read Paper
-    </a>
-    <a class="btn secondary" href="#bibtex">BibTeX</a>
-  </div>
+  <nav class="hero-actions" aria-label="Paper resources">
+    <a class="button primary" href="https://doi.org/10.1109/LRA.2026.3752257">Paper</a>
+    <a class="button" href="#bibtex">BibTeX</a>
+  </nav>
 </header>
-<figure class="overview-teaser" id="overview" aria-labelledby="overview-caption">
-  <video id="pipeline-teaser" autoplay muted loop playsinline controls preload="metadata" poster="assets/video/gap3d-pipeline-poster.png" width="1920" height="800" aria-label="Animated GAP3D pipeline from multi-view images through adaptive planes, context modeling, and geometry-aware splatting to semantic occupancy">
-    <source src="assets/video/gap3d-pipeline.mp4" type="video/mp4">
+
+<figure class="overview-teaser" id="overview">
+  <video id="pipeline-teaser" autoplay muted loop playsinline controls preload="metadata" poster="assets/video/gap3d-pipeline-poster.png?v=20261209-v2" width="1920" height="800" aria-label="GAP3D pipeline: camera images, adaptive planes, context modeling, geometry-aware splatting, and semantic occupancy">
+    <source src="assets/video/gap3d-pipeline.mp4?v=20261209-v2" type="video/mp4">
     <a href="assets/video/gap3d-pipeline.mp4">Watch the GAP3D pipeline animation.</a>
   </video>
-  <figcaption id="overview-caption"><strong>GAP3D</strong> maps multi-view images to adaptive planar features and dense semantic occupancy. The animation illustrates the processing stages; its input and prediction come from the paper.</figcaption>
+  <figcaption>The GAP3D pipeline. Intermediate graphics illustrate the method; the input images and occupancy prediction are from the paper.</figcaption>
 </figure>
 
-<section id="abstract" aria-labelledby="abstract-title">
-  <div class="section-heading">
-    <div class="section-kicker">Paper</div>
-    <h2 id="abstract-title">Abstract</h2>
-  </div>
-  <div class="prose">
-    <p>Reliable 3D occupancy prediction is essential for mobile robots and autonomous vehicles, where navigation and collision avoidance require reasoning about occupied and free space in the surrounding environment. Existing methods typically use dense voxel grids, compact feature maps, or sparse 3D representations, but driving scenes exhibit strongly non-uniform geometry along the vertical axis. We propose Geometry-Aware Adaptive Planar Representations (GAP3D), a structured representation that preserves regular horizontal coverage while adapting its vertical feature support to the observed scene. GAP3D constructs a small set of adaptive planes whose heights vary with the observed scene geometry, allowing vertical feature support to be allocated where it is most informative. Geometry-aware splatting then maps the resulting plane features into a fixed dense occupancy volume using Gaussian weights determined by their learned heights and spreads. This enables the intermediate representation to redistribute its limited vertical support according to scene geometry while retaining regular horizontal structure. GAP3D achieves 42.8 RayIoU on Occ3D-nuScenes at 9.0 FPS on an NVIDIA A100, outperforming the compared methods, and obtains strong results on SurroundOcc and OpenOccupancy. Controlled ablations further isolate the contributions of adaptive plane placement and geometry-aware splatting.</p>
-  </div>
-</section>
+<p class="overview-text" id="abstract"><strong>GAP3D learns where to place features in 3D.</strong> A small set of adaptive planes follows the scene's vertical geometry while retaining a regular horizontal grid. The model gathers image features at these locations, processes context within and across planes, and uses geometry-aware splatting to reconstruct dense voxel features for semantic occupancy prediction.</p>
 
-<hr class="section-divider">
-<section id="method" aria-labelledby="method-title" style="margin-top:55px">
-  <div class="section-heading">
-    <div class="section-kicker">How it works</div>
-    <h2 id="method-title">From images to dense occupancy</h2>
-    <p class="lead">Rather than fixing feature support at uniformly spaced heights, GAP3D learns a compact set of vertically adaptive planes, processes their spatial context, and splats the resulting features into a dense 3D volume.</p>
+<section id="visualizations" aria-labelledby="visualizations-title">
+  <div class="section-header">
+    <h2 id="visualizations-title">Scene results</h2>
+    <label class="scene-selector" for="scene-select">Scene
+      <select id="scene-select" aria-controls="scene-video">
+        <option value="scene-0268">scene-0268</option>
+        <option value="scene-0103">scene-0103</option>
+      </select>
+    </label>
   </div>
-  <div class="method-flow" aria-label="Three stages of GAP3D">
-    <div class="method-step"><span class="step-index">STEP 01</span><h3>Adaptive plane placement</h3><p>Predict bounded, ordered plane heights and sample multiview image features at the resulting spatial anchors.</p></div>
-    <div class="method-step"><span class="step-index">STEP 02</span><h3>Context modeling</h3><p>Model spatial interactions within and across planes with three-dimensional positional information.</p></div>
-    <div class="method-step"><span class="step-index">STEP 03</span><h3>Geometry-aware splatting</h3><p>Project the learned features to the fixed voxel grid using normalized height-dependent Gaussian weights.</p></div>
-  </div>
-  <figure class="section-image">
-    <img src="assets/fig2_framework.webp" alt="GAP3D framework: ordered adaptive plane placement, scene-adaptive feature support, Gaussian feature splatting, and semantic occupancy." width="1916" height="821" loading="lazy">
-    <figcaption>Ordered adaptive planes provide scene-dependent vertical feature support. Geometry-aware splatting reconstructs the dense voxel features used for semantic occupancy prediction.</figcaption>
+  <figure class="scene-player" id="scene-gallery">
+    <video id="scene-video" controls playsinline loop preload="metadata" src="assets/scenes/scene-0268/scene-0268.mp4" poster="assets/scenes/scene-0268/scene-0268-poster.webp" aria-label="GAP3D scene-0268: camera inputs, semantic occupancy, and adaptive planes">
+      <a href="assets/scenes/scene-0268/scene-0268.mp4">Watch scene-0268.</a>
+    </video>
+    <p class="video-status" id="scene-status" role="status" aria-live="polite" hidden></p>
+    <figcaption>Colored wireframes show the learned planes. <span id="scene-occupancy-context">Gray points show predicted occupied voxel centers.</span> <span id="scene-scale">Vertical aspect: 3×.</span> <a id="scene-download" href="assets/scenes/scene-0268/scene-0268.mp4">Open video</a></figcaption>
   </figure>
+  <details class="height-details" id="height-details">
+    <summary>Plane height fields</summary>
+    <figure>
+      <video id="height-video" controls playsinline preload="none" aria-label="Learned plane height fields for scene-0268"></video>
+      <figcaption>Height in meters, with the same log color scale across frames and scenes. <a id="height-download" href="assets/scenes/scene-0268/scene-0268-height-fields.mp4">Open video</a></figcaption>
+    </figure>
+  </details>
 </section>
 
-<section class="contribution" id="placement" aria-labelledby="placement-title">
-  <div class="contribution-header">
-    <div class="contrib-number" aria-hidden="true">01</div>
-    <div><span class="section-kicker">Contribution</span><h3 id="placement-title">Adaptive plane placement</h3>
-      <p>At each horizontal location, GAP3D learns where its planar features should lie along the vertical axis. Sequential stick-breaking maintains ordered heights within the scene bounds, enabling the limited plane support to follow non-uniform geometry while preserving a regular horizontal organization.</p>
-    </div>
-  </div>
-  <div class="grid-2">
-    <figure class="media-card">
-      <div class="media-frame">
-        <img data-scene-asset="adaptive_planes" data-scene-description="Learned adaptive planes visualized in 3D" alt="Learned adaptive planes visualized in 3D." hidden>
-        <div class="media-fallback" data-fallback><svg class="media-icon" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 13 21-8 21 8-21 8L3 13Zm0 11 21-8 21 8-21 8L3 24Z"/></svg><strong>Learned planes in 3D</strong><span>Scene visualization will be added here.</span></div>
-      </div>
-      <figcaption><b>3D adaptive planes.</b> Scene-dependent vertical support over the observed geometry.</figcaption>
-    </figure>
-    <figure class="media-card">
-      <div class="media-frame">
-        <img data-scene-asset="height_fields" data-scene-description="Learned height fields of the four adaptive planes" alt="Learned height fields of the four adaptive planes." hidden>
-        <div class="media-fallback" data-fallback><svg class="media-icon" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 28q9-20 21-4t21-6M3 34q9-15 21-3t21-7M3 20q9-14 21-1t21-7"/></svg><strong>Learned height fields</strong><span>Scene visualization will be added here.</span></div>
-      </div>
-      <figcaption><b>Plane height fields.</b> How each plane's height varies across the horizontal grid.</figcaption>
+<details class="method-details" id="method">
+  <summary>Method details</summary>
+  <div class="details-content">
+    <ol class="method-steps">
+      <li><strong>Adaptive plane placement.</strong> Predict bounded, ordered heights and sample multiview image features at the resulting spatial anchors.</li>
+      <li><strong>Context modeling.</strong> Model interactions within and across planes using three-dimensional positional information.</li>
+      <li><strong>Geometry-aware splatting.</strong> Reconstruct dense voxel features with normalized Gaussian weights determined by learned plane heights and spreads.</li>
+    </ol>
+    <figure class="framework">
+      <img src="assets/fig2_framework.webp" alt="GAP3D framework with ordered adaptive plane placement, spatial context modeling, and Gaussian feature splatting into a dense occupancy volume." width="1916" height="821" loading="lazy">
+      <figcaption>The complete architecture from the paper.</figcaption>
     </figure>
   </div>
-  <div class="evidence">
-    <h4>Effect · Better coverage of occupied geometry</h4>
-    <p>Mean vertical distance between camera-visible occupied ground-truth voxels and the nearest feature plane (lower is better).</p>
-    <div class="table-wrap"><table><thead><tr><th scope="col">Vertical support</th><th scope="col">GT-to-support distance (m) ↓</th></tr></thead><tbody>
-      <tr><td>Uniform fixed planes</td><td>0.488</td></tr><tr><td>K-means fixed planes</td><td>0.339</td></tr><tr class="highlight"><td>Adaptive planes (ours)</td><td>0.283</td></tr>
-    </tbody></table></div>
-  </div>
-</section>
+</details>
 
-<section class="contribution" id="splatting" aria-labelledby="splatting-title">
-  <div class="contribution-header">
-    <div class="contrib-number" aria-hidden="true">02</div>
-    <div><span class="section-kicker">Contribution</span><h3 id="splatting-title">Geometry-aware splatting</h3>
-      <p>The adaptive planes form a compact intermediate representation; occupancy prediction still requires dense volumetric features. GAP3D uses each plane's learned height and vertical Gaussian spread to distribute its feature contribution across voxel heights, with affinities normalized over the planes.</p>
+<section id="results" aria-labelledby="results-title">
+  <h2 id="results-title">Results</h2>
+  <p class="section-intro">Accuracy and efficiency on Occ3D-nuScenes.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Occ3D-nuScenes benchmark results">
+    <table>
+      <thead><tr><th scope="col">Method</th><th scope="col">Frames</th><th scope="col">RayIoU (%) ↑</th><th scope="col">FPS ↑</th><th scope="col">Memory (GB) ↓</th></tr></thead>
+      <tbody>
+        <tr><td>Panoptic-FlashOcc</td><td>8</td><td>38.5</td><td>35.6</td><td>2.4</td></tr>
+        <tr><td>SparseOcc-Liu</td><td>16</td><td>35.1</td><td>12.5</td><td>8.3</td></tr>
+        <tr><td>OPUS-L</td><td>8</td><td>41.2</td><td>7.2</td><td>6.7</td></tr>
+        <tr><td>STCOcc</td><td>16</td><td>41.7</td><td>4.4</td><td>5.2</td></tr>
+        <tr class="ours"><td>GAP3D</td><td>8</td><td>42.8</td><td>9.0</td><td>5.4</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">ResNet-50, 704 × 256 images. Runtime and peak inference memory: batch size one, NVIDIA A100, PyTorch FP32. Temporal frame counts differ by method.</p>
+  <details class="benchmark-details">
+    <summary>Additional benchmarks</summary>
+    <div class="benchmark-grid">
+      <div class="table-wrap"><table>
+        <caption>SurroundOcc</caption>
+        <thead><tr><th scope="col">Method</th><th scope="col">IoU (%) ↑</th><th scope="col">mIoU (%) ↑</th></tr></thead>
+        <tbody><tr><td>GaussianFormer-2</td><td>31.74</td><td>20.82</td></tr><tr><td>Inverse++</td><td>31.73</td><td>20.91</td></tr><tr class="ours"><td>GAP3D</td><td>37.17</td><td>24.37</td></tr></tbody>
+      </table></div>
+      <div class="table-wrap"><table>
+        <caption>OpenOccupancy</caption>
+        <thead><tr><th scope="col">Method</th><th scope="col">IoU (%) ↑</th><th scope="col">mIoU (%) ↑</th></tr></thead>
+        <tbody><tr><td>C-CONet</td><td>20.1</td><td>12.8</td></tr><tr><td>SparseOcc-Tang</td><td>21.8</td><td>14.1</td></tr><tr class="ours"><td>GAP3D</td><td>28.0</td><td>16.0</td></tr></tbody>
+      </table></div>
     </div>
-  </div>
-  <div class="grid-2">
-    <figure class="media-card">
-      <div class="media-frame">
-        <img data-scene-asset="cross_section" data-scene-description="Vertical cross-section through the learned adaptive planes" alt="Vertical cross-section through the learned adaptive planes." hidden>
-        <div class="media-fallback" data-fallback><svg class="media-icon" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 35h42M3 35V4m5 23q12-15 18-7t17-13m-35 8q12-9 18-4t17-6"/></svg><strong>Vertical cross-section</strong><span>Scene visualization will be added here.</span></div>
-      </div>
-      <figcaption><b>Spatial arrangement.</b> Vertical section through the learned planes and nearby geometry.</figcaption>
-    </figure>
-    <figure class="media-card">
-      <div class="media-frame">
-        <img data-scene-asset="vertical_distributions" data-scene-description="Normalized feature-splatting weights along the vertical axis" alt="Normalized feature-splatting weights along the vertical axis." hidden>
-        <div class="media-fallback" data-fallback><svg class="media-icon" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 35V5m0 30h38M7 33C18 33 18 8 26 8s10 25 17 25"/></svg><strong>Gaussian weighting</strong><span>Scene visualization will be added here.</span></div>
-      </div>
-      <figcaption><b>Feature splatting.</b> Vertical weighting of the adaptive features at queried horizontal locations.</figcaption>
-    </figure>
-  </div>
-  <div class="evidence">
-    <h4>Effect · Adaptive support and geometry-aware reconstruction are complementary</h4>
-    <p>Controlled representation ablation on Occ3D-nuScenes, using the matched setup reported in the paper (higher is better).</p>
-    <div class="table-wrap"><table><thead><tr><th scope="col">Plane placement</th><th scope="col">Volume reconstruction</th><th scope="col">RayIoU (%) ↑</th></tr></thead><tbody>
-      <tr><td>Fixed</td><td>Naive lifting</td><td>41.5</td></tr>
-      <tr><td>Adaptive</td><td>Naive lifting</td><td>42.1</td></tr>
-      <tr class="highlight"><td>Adaptive</td><td>Geometry-aware splatting</td><td>42.8</td></tr>
-    </tbody></table></div>
-  </div>
-</section>
-
-<hr class="section-divider">
-<section id="visualizations" aria-labelledby="visualizations-title" style="margin-top:55px">
-  <div class="section-heading">
-    <div class="section-kicker">Qualitative results</div>
-    <h2 id="visualizations-title">Seeing the representation in action</h2>
-    <p class="lead">Compare occupancy predictions and learned plane geometry, then explore the representation across driving scenes.</p>
-  </div>
-  <figure class="section-image">
-    <div class="media-frame wide">
-      <img src="assets/qualitative.webp" alt="Occ3D-nuScenes camera inputs, ground-truth occupancy, STCOcc and GAP3D predictions, and four learned plane height maps." data-reveal hidden loading="eager">
-      <div class="media-fallback" data-fallback><svg class="media-icon" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="42" height="30" rx="3"/><path d="m3 27 13-11 10 8 8-5 11 9"/></svg><strong>Qualitative comparison from the paper</strong><span>Paper figure slot — assets/qualitative.webp</span></div>
-    </div>
-    <figcaption>Comparison of camera inputs, ground-truth occupancy, STCOcc, GAP3D, and learned plane geometry. In the example shown in the paper, GAP3D recovers a pedestrian missed by STCOcc.</figcaption>
-  </figure>
-
-  <div class="scene-panel" id="scene-gallery">
-    <div class="scene-toolbar">
-      <div>
-        <h3 class="subheading">Scenes from Occ3D-nuScenes</h3>
-        <p class="scene-label" data-scene-label hidden aria-live="polite"></p>
-      </div>
-      <label class="scene-select-label" data-scene-controls hidden>Scene
-        <select data-scene-select aria-label="Choose a driving scene"></select>
-      </label>
-    </div>
-    <p class="section-note scene-introduction">Camera views, semantic occupancy, adaptive planes, and learned height fields over time.</p>
-    <div class="video-shell">
-      <video data-scene-video hidden controls playsinline preload="metadata" aria-label="GAP3D scene visualization"></video>
-      <div class="video-placeholder" data-scene-fallback>
-        <span class="play-disc" aria-hidden="true">▶</span>
-        <strong>Scene results will be added here.</strong>
-      </div>
-    </div>
-    <div data-scene-stills hidden>
-      <h3 class="subheading">Explore the same frame</h3>
-      <div class="grid-3 scene-grid">
-        <figure class="media-card" data-scene-card hidden><div class="media-frame">
-          <img data-scene-asset="cameras" data-scene-description="Six surround-view camera inputs" alt="Six surround-view camera inputs." hidden>
-        </div><figcaption><b>Camera inputs.</b> Six synchronized views.</figcaption></figure>
-        <figure class="media-card" data-scene-card hidden><div class="media-frame">
-          <img data-scene-asset="gt" data-scene-description="Ground-truth semantic occupancy" alt="Ground-truth semantic occupancy." hidden>
-        </div><figcaption><b>Ground truth.</b> Camera-visible occupancy.</figcaption></figure>
-        <figure class="media-card" data-scene-card hidden><div class="media-frame">
-          <img data-scene-asset="gap3d" data-scene-description="GAP3D predicted semantic occupancy" alt="GAP3D predicted semantic occupancy." hidden>
-        </div><figcaption><b>GAP3D.</b> Prediction with the same view and visibility mask.</figcaption></figure>
-      </div>
-      <p class="section-note">Static comparisons use the same camera, crop, and visibility mask. Scene videos show unmasked predictions, including predicted occluded regions.</p>
-    </div>
-    <noscript><p class="section-note">Enable JavaScript to choose and play scene visualizations.</p></noscript>
-  </div>
-</section>
-
-<hr class="section-divider">
-<section id="results" aria-labelledby="results-title" style="margin-top:55px">
-  <div class="section-heading">
-    <div class="section-kicker">Experiments</div>
-    <h2 id="results-title">Quantitative results</h2>
-    <p class="lead">GAP3D is evaluated on three camera-based semantic occupancy benchmarks, with accuracy, runtime, and memory comparisons on Occ3D-nuScenes.</p>
-  </div>
-  <div class="stats" aria-label="Occ3D-nuScenes performance">
-    <div class="stat"><strong>42.8</strong><span>RayIoU (%) · Occ3D-nuScenes</span></div>
-    <div class="stat"><strong>9.0 FPS</strong><span>Inference · NVIDIA A100</span></div>
-    <div class="stat"><strong>5.4 GB</strong><span>Peak inference memory</span></div>
-  </div>
-  <div class="table-wrap results-block">
-    <table><caption>Occ3D-nuScenes · Accuracy and efficiency</caption>
-    <thead><tr><th scope="col">Method</th><th scope="col">Frames</th><th scope="col">RayIoU (%) ↑</th><th scope="col">FPS ↑</th><th scope="col">Memory (GB) ↓</th></tr></thead>
-    <tbody><tr><td>Panoptic-FlashOcc</td><td>8</td><td>38.5</td><td>35.6</td><td>2.4</td></tr>
-    <tr><td>SparseOcc-Liu</td><td>16</td><td>35.1</td><td>12.5</td><td>8.3</td></tr>
-    <tr><td>OPUS-L</td><td>8</td><td>41.2</td><td>7.2</td><td>6.7</td></tr>
-    <tr><td>STCOcc</td><td>16</td><td>41.7</td><td>4.4</td><td>5.2</td></tr>
-    <tr class="highlight"><td>GAP3D (ours)</td><td>8</td><td>42.8</td><td>9.0</td><td>5.4</td></tr>
-    </tbody></table>
-  </div>
-  <p class="section-note">ResNet-50 backbone and 704 × 256 input resolution for the compared rows. Runtime and peak inference memory are reported for batch size one on an NVIDIA A100 using PyTorch FP32. Temporal frame counts differ by method.</p>
-  <div class="grid-2 results-grid">
-    <div class="table-wrap"><table class="result-small"><caption>SurroundOcc</caption><thead><tr><th scope="col">Method</th><th scope="col">IoU (%) ↑</th><th scope="col">mIoU (%) ↑</th></tr></thead><tbody>
-      <tr><td>GaussianFormer-2</td><td>31.74</td><td>20.82</td></tr><tr><td>Inverse++</td><td>31.73</td><td>20.91</td></tr><tr class="highlight"><td>GAP3D (ours)</td><td>37.17</td><td>24.37</td></tr>
-    </tbody></table></div>
-    <div class="table-wrap"><table class="result-small"><caption>OpenOccupancy</caption><thead><tr><th scope="col">Method</th><th scope="col">IoU (%) ↑</th><th scope="col">mIoU (%) ↑</th></tr></thead><tbody>
-      <tr><td>C-CONet</td><td>20.1</td><td>12.8</td></tr><tr><td>SparseOcc-Tang</td><td>21.8</td><td>14.1</td></tr><tr class="highlight"><td>GAP3D (ours)</td><td>28.0</td><td>16.0</td></tr>
-    </tbody></table></div>
-  </div>
-  <h3 class="detail-label">Accuracy–efficiency trade-off</h3>
-  <p class="section-note" style="margin-top:0">Increasing the number of adaptive planes improves representational capacity at the cost of runtime. The paper reports a sweep over plane counts under a matched 12-epoch training schedule.</p>
-  <figure class="section-image" style="max-width:800px">
-    <div class="media-frame wide">
-      <img src="assets/efficiency.webp" alt="RayIoU and mIoU versus inference throughput for different numbers of adaptive planes." data-reveal hidden loading="eager">
-      <div class="media-fallback" data-fallback><svg class="media-icon" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4v31h40M9 29l9-8 8 3 7-14 9-4"/></svg><strong>Accuracy–efficiency curve</strong><span>Paper figure slot — assets/efficiency.webp</span></div>
-    </div>
-    <figcaption>Accuracy–throughput trade-off with a varying number of adaptive planes.</figcaption>
-  </figure>
+  </details>
 </section>
 
 <section id="bibtex" aria-labelledby="bibtex-title">
-  <div class="bib-head">
+  <div class="section-header">
     <h2 id="bibtex-title">Citation</h2>
-    <button type="button" class="copy-btn" id="copy-bibtex">Copy BibTeX</button>
+    <button class="copy-button" id="copy-bibtex" type="button">Copy BibTeX</button>
   </div>
   <pre id="citation">@article{lee2027gap3d,
     author  = {Lee, Hongjung and Choy, Jaegoo and Jun, Howoong and Oh, Jeongwoo and Oh, Songhwai},
@@ -246,9 +133,9 @@
     doi     = {10.1109/LRA.2026.3752257}
 }</pre>
 </section>
-<footer>GAP3D · Seoul National University · Sequor Robotics &nbsp; / &nbsp; <a href="https://doi.org/10.1109/LRA.2026.3752257">IEEE RA-L 2027</a></footer>
+
+<footer>Seoul National University &nbsp;·&nbsp; Sequor Robotics &nbsp;·&nbsp; <a href="https://doi.org/10.1109/LRA.2026.3752257">IEEE RA-L 2027</a></footer>
 </main>
-<script defer src="assets/site.js?v=20261209-scenes-animation"></script>
+<script defer src="assets/site.js?v=20261209-simple"></script>
 </body>
 </html>
-

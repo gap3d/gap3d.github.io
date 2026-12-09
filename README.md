@@ -10,16 +10,36 @@ IEEE Robotics and Automation Letters (RA-L), vol. 12, no. 1, pp. 518–525, Janu
 
 This repository hosts the official GAP3D project website.
 
-The opening overview is a looping pipeline animation in `assets/video/`.
-The original framework figure appears in the method section.
+The page presents the animated overview, scene results, benchmark results, and
+citation. Method details and additional benchmarks are expandable. All media
+uses native playback controls, and motion preferences are respected.
 
 ## Scene visualizations
 
 Upload each scene to `assets/scenes/<scene_name>/`, with the video named
-`<scene_name>.mp4` and its optional poster `<scene_name>-poster.webp`. Add the
-scene ID to `assets/scenes/scenes.json`; the gallery then exposes the available
-scene and switches its video and still-image panels together. See
-[the media guide](assets/ASSET_GUIDE.md) for the complete file list.
+`<scene_name>.mp4` and its poster `<scene_name>-poster.webp`. Add the scene ID
+to `assets/scenes/scenes.json` to include it in the selector. The initial HTML
+contains the first two scenes as a fallback when JavaScript or the registry
+request is unavailable. See [the media guide](assets/ASSET_GUIDE.md).
+
+The current scene videos preserve the supplied predictions and frame timing.
+Their panels were cropped with fixed bounds shared across both scenes and
+rearranged using `scripts/reframe_scene_videos.py`. Height maps are available
+in the collapsed player; the main video focuses on occupancy and plane geometry.
+
+## Overview animation source
+
+`scripts/pipeline/render_pipeline.py` reproduces the explanatory animation from
+the included paper figure. It requires Python with NumPy and Pillow, and FFmpeg.
+The inputs and final occupancy are exact paper-image crops. Intermediate geometry
+and timing are illustrative. Motion reveals plane placement, fixed feature
+connections, and the contribution of planes to a stationary voxel query.
+
+```bash
+python scripts/pipeline/render_pipeline.py --stills --video
+cp scripts/pipeline/gap3d-pipeline.mp4 assets/video/gap3d-pipeline.mp4
+cp scripts/pipeline/gap3d-pipeline-poster.png assets/video/gap3d-pipeline-poster.png
+```
 
 ## Citation
 

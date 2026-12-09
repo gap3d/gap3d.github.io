@@ -1,82 +1,86 @@
-# GAP3D website media assets
+# GAP3D website media
 
-## Animated overview
+## Overview
 
-- `assets/video/gap3d-pipeline.mp4` — the 12-second overall pipeline animation.
-- `assets/video/gap3d-pipeline-poster.png` — its static poster.
+- `assets/video/gap3d-pipeline.mp4`
+- `assets/video/gap3d-pipeline-poster.png`
 
-The overview plays muted and loops with native playback controls. It pauses for
-visitors who prefer reduced motion. The animation uses the paper's input and
-prediction images; its intermediate graphics and timing are illustrative.
+The overview uses the paper's camera images and occupancy prediction. Its
+intermediate geometry and animation timing illustrate the method. Native controls
+allow pausing; reduced-motion preferences disable automatic playback and looping.
 
-## Framework and paper figures
+The exact paper framework, `assets/fig2_framework.webp`, is available under
+**Method details**. The page does not show empty slots for missing figures.
 
-- `assets/fig2_framework.webp` — the supplied framework figure.
-- `assets/qualitative.webp` — qualitative comparison from the paper.
-- `assets/efficiency.webp` — accuracy–efficiency sweep from the paper.
+## Scene results
 
-## Add a scene
-
-Keep each exported scene in its own directory. The video and poster use the scene ID:
+Place each scene's rendered media in its own directory:
 
 ```text
-assets/scenes/scene-0268/
-  scene-0268.mp4
-  scene-0268-poster.webp
-  cameras.webp
-  gt.webp
-  gap3d.webp
-  adaptive_planes.webp
-  height_fields.webp
-  cross_section.webp
-  vertical_distributions.webp
-  manifest.json
-  video_manifest.json
+assets/scenes/scene-0268/scene-0268.mp4
+assets/scenes/scene-0268/scene-0268-poster.webp
+assets/scenes/scene-0268/scene-0268-height-fields.mp4
+assets/scenes/scene-0268/scene-0268-height-fields-poster.webp
 ```
 
-The MP4 is sufficient for the scene player. The poster and still images are optional;
-the gallery shows available images for the selected scene. `vertical_distributions.webp`
-requires the learned Gaussian spreads. The JSON manifests preserve export metadata.
-
-Register each uploaded scene in `assets/scenes/scenes.json`:
+The scene ID determines the filenames. Register uploaded scenes in
+`assets/scenes/scenes.json`:
 
 ```json
 {
   "scenes": [
-    { "id": "scene-0268", "label": "scene-0268" }
+    { "id": "scene-0268", "label": "scene-0268", "verticalExaggeration": 3, "occupiedVoxelContext": true },
+    { "id": "scene-0103", "label": "scene-0103", "verticalExaggeration": 3, "occupiedVoxelContext": true }
   ]
 }
 ```
 
-Add another object with its actual scene ID after uploading that scene's directory.
-IDs must have the form `scene-` followed by four digits. Labels are optional display
-text; the ID determines filenames. Keep the same order as the desired selector order.
-No HTML or JavaScript edits are needed when adding more scenes.
+IDs must be `scene-` followed by four digits; labels are optional.
+`verticalExaggeration` sets the caption for the plane view. Omit it if the scale is
+unspecified. `occupiedVoxelContext` controls the sentence describing gray predicted
+occupied voxel centers; only the explicit value `true` shows that sentence. Missing
+or `false` means the caption describes planes alone, matching the new exporter's
+default. The current two uploaded videos use 3× vertical exaggeration and contain
+gray voxel context, so both values are explicitly recorded above.
 
-A registered scene becomes selectable when its named video or `cameras.webp` is
-available. Entries with no media remain hidden. With two or more available scenes,
-the selector switches the player and all scene-specific image panels together.
-With one scene, the gallery displays its label without a selector.
+When registering a new export, copy only these display settings from the local
+`video_manifest.json` into the website registry:
 
-The exporters live in the implementation repository:
+| Website registry field | Export manifest field |
+| --- | --- |
+| `verticalExaggeration` | `plane_display.vertical_exaggeration` |
+| `occupiedVoxelContext` | `plane_display.occupied_voxel_context` |
 
-- `tools/export_website_scene.py`
-- `tools/export_website_video.py`
+For legacy manifests, use the top-level `vertical_exaggeration` when present. If
+legacy display metadata is missing, check the export settings; do not assume the
+latest exporter defaults describe an older video. The new exporter adds gray
+context only when `--show_occupancy_context` is used. Update registry metadata when
+replacing a scene video so its caption continues to match the rendering.
 
-Their default output is `<exp_dir>/website_exports/<scene_name>/`. Copy the exported
-scene directory into this repository's `assets/scenes/`, then update the registry.
-The exporters use existing predictions from `preds_ema` when `--load_ema` is set.
-The video exporter performs no inference. Static export can recover missing plane
-fields or spreads when `--infer_missing_planes` is explicitly requested.
+Registry order
+sets selector order. Only register videos that have been uploaded. No JavaScript
+changes are required to add a scene. The first two scenes also appear in the HTML
+for a usable fallback if the registry request fails. The first video can play
+without JavaScript.
 
-If an older export is named `demo.mp4` and `poster.webp`, rename those files to
-`<scene_name>.mp4` and `<scene_name>-poster.webp` before uploading. Rendered pixels
-do not need to be regenerated for this filename change.
+The player uses native controls and starts paused. Selecting a new scene resumes
+playback if the previous scene was playing, except when reduced motion is requested.
+The **Open video** link follows the selected scene and opens the full-size media.
+The collapsed **Plane height fields** panel loads its separate video only when
+opened. Closing it stops playback and releases its source. Scene selection updates
+both players; the height-field player starts paused when opened or switched.
 
-Upload only the rendered website assets and manifests. Keep checkpoints and raw
-experimental caches in the implementation repository's experiment directory.
+The supplied videos contain real cached occupancy predictions and learned plane
+heights. Colored wireframes denote planes. When occupancy context is enabled,
+gray points denote predicted occupied voxel centers. The caption describes the
+content and vertical aspect configured for each scene in the registry.
 
-## Presentation
+Exports originate from `tools/export_website_video.py` in the implementation
+repository. Its default output directory is
+`<exp_dir>/website_exports/<scene_name>/`, and `--load_ema` reads `preds_ema`.
+The video export does not perform inference. Preserve `video_manifest.json`
+locally with the experiment outputs for frame IDs and cache provenance. Export
+manifests are not used or published by this website.
 
-The narrated presentation section is currently removed. It can be added when the
-recording is ready; scene visualizations are independent of that presentation.
+Older `demo.mp4` and `poster.webp` exports may be renamed to the scene-specific
+filenames without rerendering. Keep raw caches and checkpoints outside the website.
