@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gap3d.github.io/assets/fig2_framework.webp">
 <link rel="canonical" href="https://gap3d.github.io/">
-<link rel="stylesheet" href="assets/site.css?v=20261209-abstract-band">
+<link rel="stylesheet" href="assets/site.css?v=20261209-paper-table">
 <title>GAP3D — Geometry-Aware Adaptive Planar Representations</title>
 </head>
 <body>
@@ -69,21 +69,31 @@
 
 <section id="results" aria-labelledby="results-title">
   <h2 id="results-title">Results</h2>
-  <p class="section-intro">Accuracy and efficiency on Occ3D-nuScenes.</p>
-  <div class="table-wrap" tabindex="0" role="region" aria-label="Occ3D-nuScenes benchmark results">
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Table I, RayIoU results on Occ3D-nuScenes">
+    <a class="paper-table-image" href="assets/results/table-i-occ3d-nuscenes.png" aria-label="Open Table I at full resolution">
+      <img src="assets/results/table-i-occ3d-nuscenes.png" width="2600" height="1040" loading="lazy" alt="Table I from the GAP3D paper, RayIoU results on Occ3D-nuScenes.">
+    </a>
+  </div>
+  <div class="visually-hidden">
     <table>
-      <thead><tr><th scope="col">Method</th><th scope="col">Frames</th><th scope="col">RayIoU (%) ↑</th><th scope="col">FPS ↑</th><th scope="col">Memory (GB) ↓</th></tr></thead>
+      <caption>Table I. RayIoU results on Occ3D-nuScenes. (8f) and (16f) denote the number of frames used to predict the semantic occupancy of the current frame. FPS is measured using a single A100 GPU with PyTorch FP32 backend for all experiments. Results are taken from [10], [14] or the respective original papers.</caption>
+      <thead><tr><th scope="col">Method</th><th scope="col">Backbone</th><th scope="col">Input Size</th><th scope="col">RayIoU (%) ↑</th><th scope="col">RayIoU at 1 m (%) ↑</th><th scope="col">RayIoU at 2 m (%) ↑</th><th scope="col">RayIoU at 4 m (%) ↑</th><th scope="col">FPS</th></tr></thead>
       <tbody>
-        <tr><td>Panoptic-FlashOcc</td><td>8</td><td>38.5</td><td>35.6</td><td>2.4</td></tr>
-        <tr><td>SparseOcc-Liu</td><td>16</td><td>35.1</td><td>12.5</td><td>8.3</td></tr>
-        <tr><td>OPUS-L</td><td>8</td><td>41.2</td><td>7.2</td><td>6.7</td></tr>
-        <tr><td>STCOcc</td><td>16</td><td>41.7</td><td>4.4</td><td>5.2</td></tr>
-        <tr class="ours"><td>GAP3D</td><td>8</td><td>42.8</td><td>9.0</td><td>5.4</td></tr>
+        <tr><th scope="row">RenderOcc [9]</th><td>Swin-B</td><td>1408 × 512</td><td>19.5</td><td>13.4</td><td>19.6</td><td>25.5</td><td>-</td></tr>
+        <tr><th scope="row">BEVFormer [23]</th><td>R101</td><td>1600 × 900</td><td>32.4</td><td>26.1</td><td>32.9</td><td>38.0</td><td>3.0</td></tr>
+        <tr><th scope="row">BEVDet-Occ [36]</th><td>R50</td><td>704 × 256</td><td>29.6</td><td>23.6</td><td>30.0</td><td>35.1</td><td>2.6</td></tr>
+        <tr><th scope="row">BEVDet-Occ (8f) [36]</th><td>R50</td><td>704 × 384</td><td>32.6</td><td>26.6</td><td>33.1</td><td>38.2</td><td>0.8</td></tr>
+        <tr><th scope="row">FB-Occ (16f) [26]</th><td>R50</td><td>704 × 256</td><td>33.5</td><td>26.7</td><td>34.1</td><td>39.7</td><td>10.3</td></tr>
+        <tr><th scope="row">SparseOcc-Liu (8f) [13]</th><td>R50</td><td>704 × 256</td><td>34.0</td><td>28.0</td><td>34.7</td><td>39.4</td><td>17.3</td></tr>
+        <tr><th scope="row">SparseOcc-Liu (16f) [13]</th><td>R50</td><td>704 × 256</td><td>35.1</td><td>29.1</td><td>35.8</td><td>40.3</td><td>12.5</td></tr>
+        <tr><th scope="row">Panoptic-FlashOcc (8f) [10]</th><td>R50</td><td>704 × 256</td><td>38.5</td><td>32.8</td><td>39.3</td><td>43.4</td><td>35.6</td></tr>
+        <tr><th scope="row">OPUS-L (8f) [14]</th><td>R50</td><td>704 × 256</td><td>41.2</td><td>34.7</td><td>42.1</td><td>46.7</td><td>7.2</td></tr>
+        <tr><th scope="row">STCOcc (16f) [37]</th><td>R50</td><td>704 × 256</td><td>41.7</td><td>36.2</td><td>42.7</td><td>46.4</td><td>4.4</td></tr>
+        <tr><th scope="row">STCOcc (16f) [37]</th><td>R50</td><td>1408 × 512</td><td>42.1</td><td>36.9</td><td>42.8</td><td>46.7</td><td>-</td></tr>
+        <tr><th scope="row">GAP3D (8f)</th><td>R50</td><td>704 × 256</td><td>42.8</td><td>37.8</td><td>43.7</td><td>46.9</td><td>9.0</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="note">ResNet-50, 704 × 256 images. Runtime and peak inference memory: batch size one, NVIDIA A100, PyTorch FP32. Temporal frame counts differ by method.</p>
-  
 </section>
 
 <section id="bibtex" aria-labelledby="bibtex-title">
