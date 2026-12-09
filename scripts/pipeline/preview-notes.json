@@ -1,10 +1,10 @@
 {
   "title": "GAP3D explanatory pipeline animation",
-  "duration_seconds": 12,
+  "duration_seconds": 8,
   "fps": 24,
   "resolution": [
     1920,
-    800
+    608
   ],
   "paper": "gap3d_ral_2026_final_version.pdf, Fig. 3",
   "asset": "assets/paper-image-27.png",
@@ -36,7 +36,7 @@
   ],
   "intermediate_geometry": "Illustrative ordered plane fields, not cached model outputs",
   "splatting_curves": "Gaussian affinities normalized across the four planes at each target height",
-  "motion": "Stationary camera and queries. Opacity reveals plane support, fixed within-plane and cross-plane connections, a fixed queried-height feature mixture, then the full voxel column and paper prediction. No traveling markers or scan-line motion.",
+  "motion": "The four plane surfaces remain visible throughout. Emphasis moves from a fixed horizontal location to its plane weights, a selected voxel height, and the reconstructed column.",
   "run": "python render_pipeline.py --stills --video",
   "dependencies": [
     "Python 3",

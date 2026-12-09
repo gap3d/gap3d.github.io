@@ -11,7 +11,7 @@ IEEE Robotics and Automation Letters (RA-L), vol. 12, no. 1, pp. 518–525, Janu
 This repository hosts the official GAP3D project website.
 
 The page presents the animated overview, scene results, benchmark results, and
-citation. Scene results use previous/next arrows and one primary benchmark table. All media
+citation. The gallery shows one scene at a time, with previous/next arrows and a button for each published scene. All media
 uses native playback controls, and motion preferences are respected.
 
 ## Scene visualizations
@@ -31,8 +31,8 @@ the height maps in the main video, with display metadata updated in the registry
 `scripts/pipeline/render_pipeline.py` reproduces the explanatory animation from
 the included paper figure. It requires Python with NumPy and Pillow, and FFmpeg.
 The inputs and final occupancy are exact paper-image crops. Intermediate geometry
-and timing are illustrative. Motion reveals plane placement, fixed feature
-connections, and the contribution of planes to a stationary voxel query.
+and timing are illustrative. The four panels connect camera images, learned plane heights at a selected horizontal location,
+normalized splatting weights at that location, and the final semantic occupancy.
 
 ```bash
 python scripts/pipeline/render_pipeline.py --stills --video
@@ -55,4 +55,3 @@ cp scripts/pipeline/gap3d-pipeline-poster.png assets/video/gap3d-pipeline-poster
     doi     = {10.1109/LRA.2026.3752257}
 }
 ```
-

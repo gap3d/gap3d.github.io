@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gap3d.github.io/assets/fig2_framework.webp">
 <link rel="canonical" href="https://gap3d.github.io/">
-<link rel="stylesheet" href="assets/site.css?v=20261209-gallery">
+<link rel="stylesheet" href="assets/site.css?v=20261209-scene-picker">
 <title>GAP3D — Geometry-Aware Adaptive Planar Representations</title>
 </head>
 <body>
@@ -33,28 +33,29 @@
 </header>
 
 <figure class="overview-teaser" id="overview">
-  <video id="pipeline-teaser" autoplay muted loop playsinline controls preload="metadata" poster="assets/video/gap3d-pipeline-poster.png?v=20261209-v2" width="1920" height="800" aria-label="GAP3D pipeline: camera images, adaptive planes, context modeling, geometry-aware splatting, and semantic occupancy">
-    <source src="assets/video/gap3d-pipeline.mp4?v=20261209-v2" type="video/mp4">
+  <video id="pipeline-teaser" autoplay muted loop playsinline controls preload="metadata" poster="assets/video/gap3d-pipeline-poster.png?v=20261209-four-panels" width="1920" height="608" aria-label="GAP3D overview showing camera images, four learned planes, height-dependent splatting weights, and semantic occupancy">
+    <source src="assets/video/gap3d-pipeline.mp4?v=20261209-four-panels" type="video/mp4">
     <a href="assets/video/gap3d-pipeline.mp4">Watch the GAP3D pipeline animation.</a>
   </video>
-  <figcaption>The GAP3D pipeline. Intermediate graphics illustrate the method; the input images and occupancy prediction are from the paper.</figcaption>
+  <figcaption>At one horizontal location, the four colored points mark the learned plane heights. The curves show how much each plane contributes to a voxel at each height. The planes and curves are illustrative. Camera images and occupancy prediction are from the paper.</figcaption>
 </figure>
 
-<p class="overview-text" id="abstract"><strong>GAP3D learns where to place features in 3D.</strong> A small set of adaptive planes follows the scene's vertical geometry while retaining a regular horizontal grid. The model gathers image features at these locations, processes context within and across planes, and uses geometry-aware splatting to reconstruct dense voxel features for semantic occupancy prediction.</p>
+<p class="overview-text" id="abstract"><strong>GAP3D learns where to place features in 3D.</strong> At each point on a regular horizontal grid, GAP3D predicts four heights and gathers image features there. Geometry-aware splatting combines the plane features at each voxel height using weights determined by the learned heights and vertical spreads. The resulting voxel features are used to predict semantic occupancy.</p>
 
 <section id="visualizations" aria-labelledby="visualizations-title">
   <div class="section-header">
     <h2 id="visualizations-title">Scene results</h2>
-    <div class="scene-navigation" aria-label="Scene navigation">
-      <button type="button" id="scene-prev" class="scene-arrow" aria-label="Previous scene" disabled>&#8249;</button>
-      <span id="scene-label" aria-live="polite">scene-0268 · 1 / 2</span>
-      <button type="button" id="scene-next" class="scene-arrow" aria-label="Next scene" disabled>&#8250;</button>
-    </div>
+    <span id="scene-label" aria-live="polite" aria-atomic="true">scene-0268 · 1 / 2</span>
   </div>
   <figure class="scene-player" id="scene-gallery">
-    <video id="scene-video" controls playsinline loop preload="metadata" src="assets/scenes/scene-0268/scene-0268.mp4" poster="assets/scenes/scene-0268/scene-0268-poster.webp" aria-label="GAP3D scene-0268: camera inputs, semantic occupancy, and adaptive planes">
-      <a href="assets/scenes/scene-0268/scene-0268.mp4">Watch scene-0268.</a>
-    </video>
+    <div class="scene-stage">
+      <button type="button" id="scene-prev" class="scene-arrow" aria-label="Previous scene" aria-controls="scene-video" hidden>&#8249;</button>
+      <video id="scene-video" controls playsinline loop preload="metadata" src="assets/scenes/scene-0268/scene-0268.mp4" poster="assets/scenes/scene-0268/scene-0268-poster.webp" aria-label="GAP3D scene-0268: camera inputs, semantic occupancy, and adaptive planes">
+        <a id="scene-fallback" href="assets/scenes/scene-0268/scene-0268.mp4">Watch scene-0268.</a>
+      </video>
+      <button type="button" id="scene-next" class="scene-arrow" aria-label="Next scene" aria-controls="scene-video" hidden>&#8250;</button>
+    </div>
+    <div id="scene-picker" role="group" aria-label="Choose a scene" hidden></div>
     <p class="video-status" id="scene-status" role="status" aria-live="polite" hidden></p>
     <figcaption>Colored wireframes show the learned planes. <span id="scene-occupancy-context">Gray points show predicted occupied voxel centers.</span> <span id="scene-scale">Vertical aspect: 3×.</span> <span id="scene-height-note">The height fields are available as a <a id="scene-height-link" href="assets/scenes/scene-0268/scene-0268-height-fields.mp4">separate video</a> in this earlier export.</span> <a id="scene-download" href="assets/scenes/scene-0268/scene-0268.mp4">Open video</a></figcaption>
   </figure>
@@ -100,6 +101,6 @@
 
 <footer>Seoul National University &nbsp;·&nbsp; Sequor Robotics &nbsp;·&nbsp; <a href="https://doi.org/10.1109/LRA.2026.3752257">IEEE RA-L 2027</a></footer>
 </main>
-<script defer src="assets/site.js?v=20261209-gallery"></script>
+<script defer src="assets/site.js?v=20261209-scene-picker"></script>
 </body>
 </html>

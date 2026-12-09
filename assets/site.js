@@ -6,6 +6,8 @@
   var video = document.getElementById("scene-video");
   var previous = document.getElementById("scene-prev");
   var next = document.getElementById("scene-next");
+  var picker = document.getElementById("scene-picker");
+  var fallback = document.getElementById("scene-fallback");
   var label = document.getElementById("scene-label");
   var status = document.getElementById("scene-status");
   var direct = document.getElementById("scene-download");
@@ -35,10 +37,28 @@
     status.textContent = message;
     status.hidden = !message;
   }
+  function buildPicker() {
+    picker.textContent = "";
+    scenes.forEach(function (scene) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "scene-choice";
+      button.dataset.scene = scene.id;
+      button.textContent = scene.label;
+      button.setAttribute("aria-controls", "scene-video");
+      button.addEventListener("click", function () {
+        if (selectedId !== scene.id) selectScene(scene);
+      });
+      picker.appendChild(button);
+    });
+    picker.hidden = previous.hidden = next.hidden = scenes.length < 2;
+  }
   function describeScene(scene) {
     var index = scenes.findIndex(function (s) { return s.id === scene.id; });
     label.textContent = scene.label + " · " + (index + 1) + " / " + scenes.length;
-    previous.disabled = next.disabled = scenes.length < 2;
+    Array.from(picker.children).forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.dataset.scene === scene.id));
+    });
     var context = scene.contextSource || (scene.occupiedVoxelContext ? "prediction" : "none");
     occupancyContext.hidden = context === "none";
     occupancyContext.textContent = context === "gt"
@@ -62,6 +82,8 @@
     currentUrl = new URL(video.src, document.baseURI).href;
     video.setAttribute("aria-label", "GAP3D " + scene.label + ": camera inputs, semantic occupancy, and adaptive planes");
     direct.href = video.src;
+    fallback.href = video.src;
+    fallback.textContent = "Watch " + scene.label + ".";
     setStatus("Loading " + scene.label + "…");
     video.load();
   }
@@ -69,7 +91,8 @@
     var i = scenes.findIndex(function (s) { return s.id === selectedId; });
     selectScene(scenes[(i + delta + scenes.length) % scenes.length]);
   }
-  if (video && previous && next && label && status && direct && scale && occupancyContext && heightNote && heightLink) {
+  if (video && previous && next && picker && fallback && label && status && direct && scale && occupancyContext && heightNote && heightLink) {
+    buildPicker();
     describeScene(scenes[0]);
     previous.addEventListener("click", function () { shift(-1); });
     next.addEventListener("click", function () { shift(1); });
@@ -99,7 +122,13 @@
           heightFieldsIncluded:typeof s.heightFieldsIncluded==="boolean" ? s.heightFieldsIncluded : null};
       });
       if (!valid.length) return;
+      var focused = picker.contains(document.activeElement) ? document.activeElement.dataset.scene : null;
       scenes = valid;
+      buildPicker();
+      if (focused) {
+        var choice = picker.querySelector('[data-scene="' + focused + '"]');
+        if (choice) choice.focus();
+      }
       var current = scenes.find(function (s) { return s.id === selectedId; });
       if (current) describeScene(current); else selectScene(scenes[0]);
     }).catch(function () {});

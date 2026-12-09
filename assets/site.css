@@ -22,18 +22,24 @@ h1{max-width:1000px;margin:0 auto 18px;color:var(--ink);font-size:clamp(26px,2.6
 figure{margin:0}
 video,img{display:block;max-width:100%;height:auto}
 video{width:100%;background:#fff}
-.overview-teaser video{aspect-ratio:12/5}
+.overview-teaser video{aspect-ratio:60/19}
 figcaption{margin:9px auto 0;max-width:960px;color:var(--muted);font-size:13px;line-height:1.55;text-align:center}
 .overview-text{max-width:900px;margin:25px auto 0;line-height:1.75}
 .overview-text strong{color:var(--ink);font-weight:600}
 section{margin-top:43px}
 h2{margin:0;color:var(--ink);font-size:25px;line-height:1.3;letter-spacing:-.025em;font-weight:650}
 .section-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
-.scene-navigation{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
-.scene-arrow{display:grid;place-items:center;width:36px;height:36px;border:1px solid #cbd4dc;background:#fff;color:var(--ink);border-radius:6px;font-size:25px;line-height:1;cursor:pointer}
-.scene-arrow:hover:not(:disabled){background:var(--soft)}
-.scene-arrow:disabled{opacity:.42;cursor:default}
-#scene-label{min-width:126px;text-align:center;white-space:nowrap}
+#scene-label{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.scene-stage{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:10px}
+.scene-stage video{grid-column:2;grid-row:1}
+.scene-stage:has(.scene-arrow[hidden]) video{grid-column:1 / -1}
+.scene-arrow{display:grid;place-items:center;width:44px;height:44px;padding:0 0 4px;border:1px solid #cbd4dc;border-radius:50%;background:white;color:var(--ink);font:32px/1 system-ui;cursor:pointer}
+#scene-prev{grid-column:1;grid-row:1}
+#scene-next{grid-column:3;grid-row:1}
+#scene-picker{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:13px}
+.scene-choice{padding:4px 12px;min-height:34px;border:1px solid var(--rule);border-radius:5px;color:var(--body);background:white;font-size:13px;cursor:pointer}
+.scene-arrow:hover,.scene-choice:hover{background:var(--soft);border-color:var(--muted)}
+.scene-choice[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:white}
 #scene-height-note{display:inline}
 #scene-height-note a{margin-left:0}
 .scene-player video{border-radius:4px}
@@ -52,6 +58,6 @@ tr.ours{background:#edf4f7;font-weight:650;color:var(--ink)}
 .copy-button:hover{background:var(--soft)}
 pre{margin:0;padding:17px 20px;background:var(--soft);border-radius:5px;color:#3c4d5c;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 footer{margin-top:35px;padding-top:20px;border-top:1px solid var(--rule);color:var(--muted);font-size:12px;text-align:center}
-@media(max-width:720px){.page{padding:0 18px 24px}.hero{padding:32px 0 25px}h1{font-size:26px;line-height:1.32}.authors{font-size:16px;line-height:1.8}.affiliation,.venue{font-size:13px}.overview-text{font-size:15px;margin-top:21px}section{margin-top:32px}h2{font-size:23px}.section-header{gap:10px}.scene-navigation{font-size:12px;gap:7px}.scene-arrow{width:32px;height:32px}#scene-label{min-width:110px}.scene-player figcaption,figcaption{font-size:12px}th,td{padding:9px;font-size:12px}pre{padding:14px;font-size:11px}}
-@media(max-width:400px){h1{font-size:24px}.section-header{flex-wrap:wrap}.scene-navigation{margin-top:2px}}
+@media(max-width:720px){.page{padding:0 18px 24px}.hero{padding:32px 0 25px}h1{font-size:26px;line-height:1.32}.authors{font-size:16px;line-height:1.8}.affiliation,.venue{font-size:13px}.overview-text{font-size:15px;margin-top:21px}section{margin-top:32px}h2{font-size:23px}.section-header{gap:10px}.scene-stage{position:relative;display:block}.scene-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:1;width:36px;height:44px;border-radius:6px;background:rgba(255,255,255,.94)}#scene-prev{left:0}#scene-next{right:0}#scene-label{font-size:12px}.scene-player figcaption,figcaption{font-size:12px}th,td{padding:9px;font-size:12px}pre{padding:14px;font-size:11px}}
+@media(max-width:400px){h1{font-size:24px}.section-header{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
