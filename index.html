@@ -30,7 +30,6 @@
     <a class="btn primary" href="https://doi.org/10.1109/LRA.2026.3752257">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 2h8l4 4v16H6zM14 2v5h5M9 12h6m-6 4h6"/></svg>Read Paper
     </a>
-    <a class="btn secondary" href="#video">Watch Presentation</a>
     <a class="btn secondary" href="#bibtex">BibTeX</a>
   </div>
 </header>
@@ -38,25 +37,6 @@
   <img src="assets/fig2_framework.webp" alt="GAP3D method: ordered adaptive plane placement, scene-adaptive planar feature surfaces, geometry-aware Gaussian splatting along height, and resulting 3D semantic occupancy." width="1916" height="821" fetchpriority="high">
   <figcaption id="overview-caption"><strong>GAP3D</strong> learns scene-adaptive vertical feature support and reconstructs dense 3D semantic occupancy through geometry-aware splatting.</figcaption>
 </figure>
-
-<section id="video" aria-labelledby="video-title">
-  <div class="section-heading">
-    <div class="section-kicker">Presentation</div>
-    <h2 id="video-title">GAP3D in a few minutes</h2>
-    <p class="lead">A presentation of the motivation, representation, and experimental findings. The current recording can be replaced with an updated ICRA presentation without restructuring the page.</p>
-  </div>
-  <div class="video-shell">
-    <video data-auto-video hidden controls playsinline preload="metadata" poster="assets/video/presentation-poster.webp" aria-label="GAP3D research presentation video">
-      <source src="assets/video/presentation.mp4" type="video/mp4">
-    </video>
-    <div class="video-placeholder" data-fallback>
-      <span class="play-disc" aria-hidden="true">▶</span>
-      <strong>Presentation video</strong>
-      <p>Video slot prepared. The recorded presentation will appear here when its file is added.</p>
-      <code>assets/video/presentation.mp4</code>
-    </div>
-  </div>
-</section>
 
 <section id="abstract" aria-labelledby="abstract-title">
   <div class="section-heading">
@@ -165,7 +145,7 @@
 
   <div class="scene-panel">
     <h3 class="subheading">Scene demonstration · Occ3D-nuScenes scene-0268</h3>
-    <p class="section-note" style="margin-top:0">The existing scene exporters render real cached predictions and learned plane heights. This video is a separate visualization from the narrated paper presentation above.</p>
+    <p class="section-note" style="margin-top:0">Semantic occupancy predictions and learned plane heights visualized over time.</p>
     <div class="video-shell">
       <video data-auto-video hidden controls playsinline preload="metadata" poster="assets/scenes/scene-0268/poster.webp" aria-label="GAP3D scene-0268 occupancy and adaptive-plane animation">
         <source src="assets/scenes/scene-0268/demo.mp4" type="video/mp4">
