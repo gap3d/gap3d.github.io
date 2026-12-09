@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gap3d.github.io/assets/fig2_framework.webp">
 <link rel="canonical" href="https://gap3d.github.io/">
-<link rel="stylesheet" href="assets/site.css?v=20261209-clean-header">
+<link rel="stylesheet" href="assets/site.css?v=20261209-scenes-animation">
 <title>GAP3D — Geometry-Aware Adaptive Planar Representations</title>
 </head>
 <body>
@@ -34,8 +34,11 @@
   </div>
 </header>
 <figure class="overview-teaser" id="overview" aria-labelledby="overview-caption">
-  <img src="assets/fig2_framework.webp" alt="GAP3D method: ordered adaptive plane placement, scene-adaptive planar feature surfaces, geometry-aware Gaussian splatting along height, and resulting 3D semantic occupancy." width="1916" height="821" fetchpriority="high">
-  <figcaption id="overview-caption"><strong>GAP3D</strong> learns scene-adaptive vertical feature support and reconstructs dense 3D semantic occupancy through geometry-aware splatting.</figcaption>
+  <video id="pipeline-teaser" autoplay muted loop playsinline controls preload="metadata" poster="assets/video/gap3d-pipeline-poster.png" width="1920" height="800" aria-label="Animated GAP3D pipeline from multi-view images through adaptive planes, context modeling, and geometry-aware splatting to semantic occupancy">
+    <source src="assets/video/gap3d-pipeline.mp4" type="video/mp4">
+    <a href="assets/video/gap3d-pipeline.mp4">Watch the GAP3D pipeline animation.</a>
+  </video>
+  <figcaption id="overview-caption"><strong>GAP3D</strong> maps multi-view images to adaptive planar features and dense semantic occupancy. The animation illustrates the processing stages; its input and prediction come from the paper.</figcaption>
 </figure>
 
 <section id="abstract" aria-labelledby="abstract-title">
@@ -60,6 +63,10 @@
     <div class="method-step"><span class="step-index">STEP 02</span><h3>Context modeling</h3><p>Model spatial interactions within and across planes with three-dimensional positional information.</p></div>
     <div class="method-step"><span class="step-index">STEP 03</span><h3>Geometry-aware splatting</h3><p>Project the learned features to the fixed voxel grid using normalized height-dependent Gaussian weights.</p></div>
   </div>
+  <figure class="section-image">
+    <img src="assets/fig2_framework.webp" alt="GAP3D framework: ordered adaptive plane placement, scene-adaptive feature support, Gaussian feature splatting, and semantic occupancy." width="1916" height="821" loading="lazy">
+    <figcaption>Ordered adaptive planes provide scene-dependent vertical feature support. Geometry-aware splatting reconstructs the dense voxel features used for semantic occupancy prediction.</figcaption>
+  </figure>
 </section>
 
 <section class="contribution" id="placement" aria-labelledby="placement-title">
@@ -72,15 +79,15 @@
   <div class="grid-2">
     <figure class="media-card">
       <div class="media-frame">
-        <img src="assets/scenes/scene-0268/adaptive_planes.webp" alt="Learned adaptive planes visualized in 3D over scene-0268." data-reveal hidden loading="eager">
-        <div class="media-fallback" data-fallback><svg class="media-icon" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 13 21-8 21 8-21 8L3 13Zm0 11 21-8 21 8-21 8L3 24Z"/></svg><strong>Learned planes in 3D</strong><span>Scene-0268 export pending</span><code>adaptive_planes.webp</code></div>
+        <img data-scene-asset="adaptive_planes" data-scene-description="Learned adaptive planes visualized in 3D" alt="Learned adaptive planes visualized in 3D." hidden>
+        <div class="media-fallback" data-fallback><svg class="media-icon" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 13 21-8 21 8-21 8L3 13Zm0 11 21-8 21 8-21 8L3 24Z"/></svg><strong>Learned planes in 3D</strong><span>Scene visualization will be added here.</span></div>
       </div>
       <figcaption><b>3D adaptive planes.</b> Scene-dependent vertical support over the observed geometry.</figcaption>
     </figure>
     <figure class="media-card">
       <div class="media-frame">
-        <img src="assets/scenes/scene-0268/height_fields.webp" alt="Learned plane height fields for four adaptive planes on scene-0268." data-reveal hidden loading="eager">
-        <div class="media-fallback" data-fallback><svg class="media-icon" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 28q9-20 21-4t21-6M3 34q9-15 21-3t21-7M3 20q9-14 21-1t21-7"/></svg><strong>Learned height fields</strong><span>Scene-0268 export pending</span><code>height_fields.webp</code></div>
+        <img data-scene-asset="height_fields" data-scene-description="Learned height fields of the four adaptive planes" alt="Learned height fields of the four adaptive planes." hidden>
+        <div class="media-fallback" data-fallback><svg class="media-icon" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 28q9-20 21-4t21-6M3 34q9-15 21-3t21-7M3 20q9-14 21-1t21-7"/></svg><strong>Learned height fields</strong><span>Scene visualization will be added here.</span></div>
       </div>
       <figcaption><b>Plane height fields.</b> How each plane's height varies across the horizontal grid.</figcaption>
     </figure>
@@ -104,15 +111,15 @@
   <div class="grid-2">
     <figure class="media-card">
       <div class="media-frame">
-        <img src="assets/scenes/scene-0268/cross_section.webp" alt="Cross-section through learned adaptive plane heights for scene-0268." data-reveal hidden loading="eager">
-        <div class="media-fallback" data-fallback><svg class="media-icon" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 35h42M3 35V4m5 23q12-15 18-7t17-13m-35 8q12-9 18-4t17-6"/></svg><strong>Vertical cross-section</strong><span>Scene-0268 export pending</span><code>cross_section.webp</code></div>
+        <img data-scene-asset="cross_section" data-scene-description="Vertical cross-section through the learned adaptive planes" alt="Vertical cross-section through the learned adaptive planes." hidden>
+        <div class="media-fallback" data-fallback><svg class="media-icon" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 35h42M3 35V4m5 23q12-15 18-7t17-13m-35 8q12-9 18-4t17-6"/></svg><strong>Vertical cross-section</strong><span>Scene visualization will be added here.</span></div>
       </div>
       <figcaption><b>Spatial arrangement.</b> Vertical section through the learned planes and nearby geometry.</figcaption>
     </figure>
     <figure class="media-card">
       <div class="media-frame">
-        <img src="assets/scenes/scene-0268/vertical_distributions.webp" alt="Gaussian splatting weight distributions along the vertical axis." data-reveal hidden loading="eager">
-        <div class="media-fallback" data-fallback><svg class="media-icon" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 35V5m0 30h38M7 33C18 33 18 8 26 8s10 25 17 25"/></svg><strong>Gaussian weighting</strong><span>Requires cached plane spreads</span><code>vertical_distributions.webp</code></div>
+        <img data-scene-asset="vertical_distributions" data-scene-description="Normalized feature-splatting weights along the vertical axis" alt="Normalized feature-splatting weights along the vertical axis." hidden>
+        <div class="media-fallback" data-fallback><svg class="media-icon" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 35V5m0 30h38M7 33C18 33 18 8 26 8s10 25 17 25"/></svg><strong>Gaussian weighting</strong><span>Scene visualization will be added here.</span></div>
       </div>
       <figcaption><b>Feature splatting.</b> Vertical weighting of the adaptive features at queried horizontal locations.</figcaption>
     </figure>
@@ -133,7 +140,7 @@
   <div class="section-heading">
     <div class="section-kicker">Qualitative results</div>
     <h2 id="visualizations-title">Seeing the representation in action</h2>
-    <p class="lead">The qualitative comparison in the paper shows occupancy predictions alongside learned plane-height maps. An additional scene-based demonstration is prepared below to visualize the planes as the vehicle moves.</p>
+    <p class="lead">Compare occupancy predictions and learned plane geometry, then explore the representation across driving scenes.</p>
   </div>
   <figure class="section-image">
     <div class="media-frame wide">
@@ -143,39 +150,40 @@
     <figcaption>Comparison of camera inputs, ground-truth occupancy, STCOcc, GAP3D, and learned plane geometry. In the example shown in the paper, GAP3D recovers a pedestrian missed by STCOcc.</figcaption>
   </figure>
 
-  <div class="scene-panel">
-    <h3 class="subheading">Scene demonstration · Occ3D-nuScenes scene-0268</h3>
-    <p class="section-note" style="margin-top:0">Semantic occupancy predictions and learned plane heights visualized over time.</p>
+  <div class="scene-panel" id="scene-gallery">
+    <div class="scene-toolbar">
+      <div>
+        <h3 class="subheading">Scenes from Occ3D-nuScenes</h3>
+        <p class="scene-label" data-scene-label hidden aria-live="polite"></p>
+      </div>
+      <label class="scene-select-label" data-scene-controls hidden>Scene
+        <select data-scene-select aria-label="Choose a driving scene"></select>
+      </label>
+    </div>
+    <p class="section-note scene-introduction">Camera views, semantic occupancy, adaptive planes, and learned height fields over time.</p>
     <div class="video-shell">
-      <video data-auto-video hidden controls playsinline preload="metadata" poster="assets/scenes/scene-0268/poster.webp" aria-label="GAP3D scene-0268 occupancy and adaptive-plane animation">
-        <source src="assets/scenes/scene-0268/demo.mp4" type="video/mp4">
-      </video>
-      <div class="video-placeholder" data-fallback>
+      <video data-scene-video hidden controls playsinline preload="metadata" aria-label="GAP3D scene visualization"></video>
+      <div class="video-placeholder" data-scene-fallback>
         <span class="play-disc" aria-hidden="true">▶</span>
-        <strong>Scene-0268 visualization</strong>
-        <p>Surround-view cameras, semantic occupancy, learned adaptive planes, and height maps through the scene.</p>
-        <code>assets/scenes/scene-0268/demo.mp4</code>
+        <strong>Scene results will be added here.</strong>
       </div>
     </div>
-    <h3 class="subheading">Explore the same frame</h3>
-    <div class="grid-3 scene-grid">
-      <figure class="media-card"><div class="media-frame">
-        <img src="assets/scenes/scene-0268/cameras.webp" alt="Six surround-view camera input images from scene-0268." data-reveal hidden loading="eager">
-        <div class="media-fallback" data-fallback><strong>Surround-view images</strong><span>Scene export pending</span></div></div>
-        <figcaption><b>Camera inputs.</b> Six synchronized views.</figcaption>
-      </figure>
-      <figure class="media-card"><div class="media-frame">
-        <img src="assets/scenes/scene-0268/gt.webp" alt="Ground-truth semantic occupancy visualization for scene-0268." data-reveal hidden loading="eager">
-        <div class="media-fallback" data-fallback><strong>Ground-truth occupancy</strong><span>Scene export pending</span></div></div>
-        <figcaption><b>Ground truth.</b> Occupancy shown under the scene export's visibility mask.</figcaption>
-      </figure>
-      <figure class="media-card"><div class="media-frame">
-        <img src="assets/scenes/scene-0268/gap3d.webp" alt="GAP3D predicted semantic occupancy for scene-0268." data-reveal hidden loading="eager">
-        <div class="media-fallback" data-fallback><strong>GAP3D prediction</strong><span>Scene export pending</span></div></div>
-        <figcaption><b>GAP3D.</b> Predicted occupancy under the same camera and visibility setting as ground truth.</figcaption>
-      </figure>
+    <div data-scene-stills hidden>
+      <h3 class="subheading">Explore the same frame</h3>
+      <div class="grid-3 scene-grid">
+        <figure class="media-card" data-scene-card hidden><div class="media-frame">
+          <img data-scene-asset="cameras" data-scene-description="Six surround-view camera inputs" alt="Six surround-view camera inputs." hidden>
+        </div><figcaption><b>Camera inputs.</b> Six synchronized views.</figcaption></figure>
+        <figure class="media-card" data-scene-card hidden><div class="media-frame">
+          <img data-scene-asset="gt" data-scene-description="Ground-truth semantic occupancy" alt="Ground-truth semantic occupancy." hidden>
+        </div><figcaption><b>Ground truth.</b> Camera-visible occupancy.</figcaption></figure>
+        <figure class="media-card" data-scene-card hidden><div class="media-frame">
+          <img data-scene-asset="gap3d" data-scene-description="GAP3D predicted semantic occupancy" alt="GAP3D predicted semantic occupancy." hidden>
+        </div><figcaption><b>GAP3D.</b> Prediction with the same view and visibility mask.</figcaption></figure>
+      </div>
+      <p class="section-note">Static comparisons use the same camera, crop, and visibility mask. Scene videos show unmasked predictions, including predicted occluded regions.</p>
     </div>
-    <p class="section-note">Static comparison images share the exporter's camera, crop, and visibility mask. The animated demo shows unmasked predictions, including predicted occluded regions.</p>
+    <noscript><p class="section-note">Enable JavaScript to choose and play scene visualizations.</p></noscript>
   </div>
 </section>
 
@@ -240,6 +248,7 @@
 </section>
 <footer>GAP3D · Seoul National University · Sequor Robotics &nbsp; / &nbsp; <a href="https://doi.org/10.1109/LRA.2026.3752257">IEEE RA-L 2027</a></footer>
 </main>
-<script defer src="assets/site.js"></script>
+<script defer src="assets/site.js?v=20261209-scenes-animation"></script>
 </body>
 </html>
+

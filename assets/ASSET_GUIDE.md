@@ -1,49 +1,82 @@
 # GAP3D website media assets
 
-The site automatically replaces media placeholders when files are present at the paths below. No HTML edits are required for the standard assets.
+## Animated overview
 
-## Main teaser (already uploaded)
+- `assets/video/gap3d-pipeline.mp4` — the 12-second overall pipeline animation.
+- `assets/video/gap3d-pipeline-poster.png` — its static poster.
 
-- assets/fig2_framework.webp — user-provided, full-width GAP3D method visualization shown directly beneath the paper title.
+The overview plays muted and loops with native playback controls. It pauses for
+visitors who prefer reduced motion. The animation uses the paper's input and
+prediction images; its intermediate graphics and timing are illustrative.
 
-## Paper figures (already extracted from the final RA-L PDF)
+## Framework and paper figures
 
-- assets/method.webp — alternate/cropped method overview (not shown by default; main framework is the teaser)
-- assets/qualitative.webp — paper qualitative comparison
-- assets/efficiency.webp — accuracy–efficiency sweep
-- assets/motivation.webp — original Figure 1 (not used as the website's hero)
+- `assets/fig2_framework.webp` — the supplied framework figure.
+- `assets/qualitative.webp` — qualitative comparison from the paper.
+- `assets/efficiency.webp` — accuracy–efficiency sweep from the paper.
 
-These files were not part of the existing public repository at the time of redesign; upload from the locally prepared figure archive.
+## Add a scene
 
-## Recorded paper presentation
+Keep each exported scene in its own directory. The video and poster use the scene ID:
 
-- assets/video/presentation.mp4
-- assets/video/presentation-poster.webp (optional)
+```text
+assets/scenes/scene-0268/
+  scene-0268.mp4
+  scene-0268-poster.webp
+  cameras.webp
+  gt.webp
+  gap3d.webp
+  adaptive_planes.webp
+  height_fields.webp
+  cross_section.webp
+  vertical_distributions.webp
+  manifest.json
+  video_manifest.json
+```
 
-The presentation slot uses a same-origin MP4 player. It appears when the MP4 is uploaded. To embed a YouTube video instead, replace the presentation video element with a YouTube iframe.
+The MP4 is sufficient for the scene player. The poster and still images are optional;
+the gallery shows available images for the selected scene. `vertical_distributions.webp`
+requires the learned Gaussian spreads. The JSON manifests preserve export metadata.
 
-## Scene-specific exported media
+Register each uploaded scene in `assets/scenes/scenes.json`:
 
-Create the following directory and upload its files:
+```json
+{
+  "scenes": [
+    { "id": "scene-0268", "label": "scene-0268" }
+  ]
+}
+```
 
-    assets/scenes/scene-0268/
-      cameras.webp
-      gt.webp
-      gap3d.webp
-      adaptive_planes.webp
-      height_fields.webp
-      cross_section.webp
-      vertical_distributions.webp  (optional if spreads are not cached)
-      demo.mp4
-      poster.webp
-      manifest.json                 (optional)
-      video_manifest.json           (optional)
+Add another object with its actual scene ID after uploading that scene's directory.
+IDs must have the form `scene-` followed by four digits. Labels are optional display
+text; the ID determines filenames. Keep the same order as the desired selector order.
+No HTML or JavaScript edits are needed when adding more scenes.
 
-The exporters are in the separate private implementation repo:
+A registered scene becomes selectable when its named video or `cameras.webp` is
+available. Entries with no media remain hidden. With two or more available scenes,
+the selector switches the player and all scene-specific image panels together.
+With one scene, the gallery displays its label without a selector.
 
-    tools/export_website_scene.py
-    tools/export_website_video.py
+The exporters live in the implementation repository:
 
-Their default target scene is scene-0268. Cached occupancy and adaptive plane fields are used whenever available; the scene exporter can opt into inference for missing plane fields via --infer_missing_planes. The exported video uses cached predictions/fields and does not perform inference.
+- `tools/export_website_scene.py`
+- `tools/export_website_video.py`
 
-Do not upload raw training samples, checkpoints, or experimental cache files to the Pages repository.
+Their default output is `<exp_dir>/website_exports/<scene_name>/`. Copy the exported
+scene directory into this repository's `assets/scenes/`, then update the registry.
+The exporters use existing predictions from `preds_ema` when `--load_ema` is set.
+The video exporter performs no inference. Static export can recover missing plane
+fields or spreads when `--infer_missing_planes` is explicitly requested.
+
+If an older export is named `demo.mp4` and `poster.webp`, rename those files to
+`<scene_name>.mp4` and `<scene_name>-poster.webp` before uploading. Rendered pixels
+do not need to be regenerated for this filename change.
+
+Upload only the rendered website assets and manifests. Keep checkpoints and raw
+experimental caches in the implementation repository's experiment directory.
+
+## Presentation
+
+The narrated presentation section is currently removed. It can be added when the
+recording is ready; scene visualizations are independent of that presentation.

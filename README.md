@@ -10,6 +10,17 @@ IEEE Robotics and Automation Letters (RA-L), vol. 12, no. 1, pp. 518–525, Janu
 
 This repository hosts the official GAP3D project website.
 
+The opening overview is a looping pipeline animation in `assets/video/`.
+The original framework figure appears in the method section.
+
+## Scene visualizations
+
+Upload each scene to `assets/scenes/<scene_name>/`, with the video named
+`<scene_name>.mp4` and its optional poster `<scene_name>-poster.webp`. Add the
+scene ID to `assets/scenes/scenes.json`; the gallery then exposes the available
+scene and switches its video and still-image panels together. See
+[the media guide](assets/ASSET_GUIDE.md) for the complete file list.
+
 ## Citation
 
 ```bibtex
@@ -25,3 +36,4 @@ This repository hosts the official GAP3D project website.
     doi     = {10.1109/LRA.2026.3752257}
 }
 ```
+
