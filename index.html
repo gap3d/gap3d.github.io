@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gap3d.github.io/assets/fig2_framework.webp">
 <link rel="canonical" href="https://gap3d.github.io/">
-<link rel="stylesheet" href="assets/site.css?v=20261210-header">
+<link rel="stylesheet" href="assets/site.css?v=20261210-sections">
 <title>GAP3D — Geometry-Aware Adaptive Planar Representations</title>
 </head>
 <body>
@@ -18,19 +18,13 @@
 <header class="hero">
   <h1>GAP3D: Geometry-Aware Adaptive Planar Representations <span class="title-ending">for 3D Occupancy Prediction</span></h1>
   <div class="authors" aria-label="Authors">
-    <span class="author-block"><a href="https://hong753.github.io/">Hongjung Lee</a><sup>1</sup>,</span>
-    <span class="author-block"><a href="https://choonsik93.github.io/">Jaegoo Choy</a><sup>2</sup>,</span>
-    <span class="author-block"><a href="https://howoongjun.github.io/">Howoong Jun</a><sup>1</sup>,</span>
-    <span class="author-block">Jeongwoo Oh<sup>2</sup>,</span>
-    <span class="author-block">Songhwai Oh<sup>2</sup></span>
+    <span class="author-block"><a href="https://hong753.github.io/">Hongjung Lee</a>,</span>
+    <span class="author-block"><a href="https://choonsik93.github.io/">Jaegoo Choy</a>,</span>
+    <span class="author-block"><a href="https://howoongjun.github.io/">Howoong Jun</a>,</span>
+    <span class="author-block">Jeongwoo Oh,</span>
+    <span class="author-block">Songhwai Oh</span>
   </div>
-  <div class="affiliations">
-    <p class="departments">
-      <span><sup>1</sup>Interdisciplinary Program in Artificial Intelligence</span>
-      <span><sup>2</sup>Department of Electrical and Computer Engineering</span>
-    </p>
-    <p>Automation and Systems Research Institute, Seoul National University · Sequor Robotics Inc.</p>
-  </div>
+  <p class="affiliations">Seoul National University · Sequor Robotics</p>
   <p class="venue">IEEE Robotics and Automation Letters (RA-L), 2027</p>
   <nav class="hero-actions" aria-label="Paper resources">
     <a class="resource-link" href="https://doi.org/10.1109/LRA.2026.3752257">
@@ -61,9 +55,7 @@
 
 <section class="paper-abstract" id="abstract" aria-labelledby="abstract-title">
   <h2 id="abstract-title">Abstract</h2>
-  <p>Reliable 3D occupancy prediction is essential for mobile robots and autonomous vehicles, where navigation and collision avoidance require reasoning about occupied and free space in the surrounding environment. Existing methods typically use dense voxel grids, compact feature maps, or sparse 3D representations, but driving scenes exhibit strongly non-uniform geometry along the vertical axis.</p>
-  <p>We propose Geometry-Aware Adaptive Planar Representations (GAP3D), a structured representation that preserves regular horizontal coverage while adapting its vertical feature support to the observed scene. GAP3D constructs a small set of adaptive planes whose heights vary with the observed scene geometry, allowing vertical feature support to be allocated where it is most informative. Geometry-aware splatting then maps the resulting plane features into a fixed dense occupancy volume using Gaussian weights determined by their learned heights and spreads. This enables the intermediate representation to redistribute its limited vertical support according to scene geometry while retaining regular horizontal structure.</p>
-  <p>GAP3D achieves 42.8 RayIoU on Occ3D-nuScenes at 9.0 FPS on an NVIDIA A100, outperforming the compared methods, and obtains strong results on SurroundOcc and OpenOccupancy. Controlled ablations further isolate the contributions of adaptive plane placement and geometry-aware splatting.</p>
+  <p>Reliable 3D occupancy prediction is essential for mobile robots and autonomous vehicles, where navigation and collision avoidance require reasoning about occupied and free space in the surrounding environment. Existing methods typically use dense voxel grids, compact feature maps, or sparse 3D representations, but driving scenes exhibit strongly non-uniform geometry along the vertical axis. We propose Geometry-Aware Adaptive Planar Representations (GAP3D), a structured representation that preserves regular horizontal coverage while adapting its vertical feature support to the observed scene. GAP3D constructs a small set of adaptive planes whose heights vary with the observed scene geometry, allowing vertical feature support to be allocated where it is most informative. Geometry-aware splatting then maps the resulting plane features into a fixed dense occupancy volume using Gaussian weights determined by their learned heights and spreads. This enables the intermediate representation to redistribute its limited vertical support according to scene geometry while retaining regular horizontal structure. GAP3D achieves 42.8 RayIoU on Occ3D-nuScenes at 9.0 FPS on an NVIDIA A100, outperforming the compared methods, and obtains strong results on SurroundOcc and OpenOccupancy. Controlled ablations further isolate the contributions of adaptive plane placement and geometry-aware splatting.</p>
 </section>
 
 <section class="method" id="method" aria-labelledby="method-title">
