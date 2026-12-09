@@ -11,21 +11,20 @@ IEEE Robotics and Automation Letters (RA-L), vol. 12, no. 1, pp. 518–525, Janu
 This repository hosts the official GAP3D project website.
 
 The page presents the animated overview, scene results, benchmark results, and
-citation. Method details and additional benchmarks are expandable. All media
+citation. Scene results use previous/next arrows and one primary benchmark table. All media
 uses native playback controls, and motion preferences are respected.
 
 ## Scene visualizations
 
 Upload each scene to `assets/scenes/<scene_name>/`, with the video named
 `<scene_name>.mp4` and its poster `<scene_name>-poster.webp`. Add the scene ID
-to `assets/scenes/scenes.json` to include it in the selector. The initial HTML
-contains the first two scenes as a fallback when JavaScript or the registry
-request is unavailable. See [the media guide](assets/ASSET_GUIDE.md).
+to `assets/scenes/scenes.json` to include it in the gallery. The first video works without JavaScript, and both
+scene entries are available if the registry request fails. See [the media guide](assets/ASSET_GUIDE.md).
 
 The current scene videos preserve the supplied predictions and frame timing.
 Their panels were cropped with fixed bounds shared across both scenes and
-rearranged using `scripts/reframe_scene_videos.py`. Height maps are available
-in the collapsed player; the main video focuses on occupancy and plane geometry.
+rearranged using `scripts/reframe_scene_videos.py`. These earlier exports have separate height-field videos. New exports should include
+the height maps in the main video, with display metadata updated in the registry.
 
 ## Overview animation source
 

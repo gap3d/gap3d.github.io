@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gap3d.github.io/assets/fig2_framework.webp">
 <link rel="canonical" href="https://gap3d.github.io/">
-<link rel="stylesheet" href="assets/site.css?v=20261209-simple">
+<link rel="stylesheet" href="assets/site.css?v=20261209-gallery">
 <title>GAP3D — Geometry-Aware Adaptive Planar Representations</title>
 </head>
 <body>
@@ -45,43 +45,21 @@
 <section id="visualizations" aria-labelledby="visualizations-title">
   <div class="section-header">
     <h2 id="visualizations-title">Scene results</h2>
-    <label class="scene-selector" for="scene-select">Scene
-      <select id="scene-select" aria-controls="scene-video">
-        <option value="scene-0268">scene-0268</option>
-        <option value="scene-0103">scene-0103</option>
-      </select>
-    </label>
+    <div class="scene-navigation" aria-label="Scene navigation">
+      <button type="button" id="scene-prev" class="scene-arrow" aria-label="Previous scene" disabled>&#8249;</button>
+      <span id="scene-label" aria-live="polite">scene-0268 · 1 / 2</span>
+      <button type="button" id="scene-next" class="scene-arrow" aria-label="Next scene" disabled>&#8250;</button>
+    </div>
   </div>
   <figure class="scene-player" id="scene-gallery">
     <video id="scene-video" controls playsinline loop preload="metadata" src="assets/scenes/scene-0268/scene-0268.mp4" poster="assets/scenes/scene-0268/scene-0268-poster.webp" aria-label="GAP3D scene-0268: camera inputs, semantic occupancy, and adaptive planes">
       <a href="assets/scenes/scene-0268/scene-0268.mp4">Watch scene-0268.</a>
     </video>
     <p class="video-status" id="scene-status" role="status" aria-live="polite" hidden></p>
-    <figcaption>Colored wireframes show the learned planes. <span id="scene-occupancy-context">Gray points show predicted occupied voxel centers.</span> <span id="scene-scale">Vertical aspect: 3×.</span> <a id="scene-download" href="assets/scenes/scene-0268/scene-0268.mp4">Open video</a></figcaption>
+    <figcaption>Colored wireframes show the learned planes. <span id="scene-occupancy-context">Gray points show predicted occupied voxel centers.</span> <span id="scene-scale">Vertical aspect: 3×.</span> <span id="scene-height-note">The height fields are available as a <a id="scene-height-link" href="assets/scenes/scene-0268/scene-0268-height-fields.mp4">separate video</a> in this earlier export.</span> <a id="scene-download" href="assets/scenes/scene-0268/scene-0268.mp4">Open video</a></figcaption>
   </figure>
-  <details class="height-details" id="height-details">
-    <summary>Plane height fields</summary>
-    <figure>
-      <video id="height-video" controls playsinline preload="none" aria-label="Learned plane height fields for scene-0268"></video>
-      <figcaption>Height in meters, with the same log color scale across frames and scenes. <a id="height-download" href="assets/scenes/scene-0268/scene-0268-height-fields.mp4">Open video</a></figcaption>
-    </figure>
-  </details>
+  
 </section>
-
-<details class="method-details" id="method">
-  <summary>Method details</summary>
-  <div class="details-content">
-    <ol class="method-steps">
-      <li><strong>Adaptive plane placement.</strong> Predict bounded, ordered heights and sample multiview image features at the resulting spatial anchors.</li>
-      <li><strong>Context modeling.</strong> Model interactions within and across planes using three-dimensional positional information.</li>
-      <li><strong>Geometry-aware splatting.</strong> Reconstruct dense voxel features with normalized Gaussian weights determined by learned plane heights and spreads.</li>
-    </ol>
-    <figure class="framework">
-      <img src="assets/fig2_framework.webp" alt="GAP3D framework with ordered adaptive plane placement, spatial context modeling, and Gaussian feature splatting into a dense occupancy volume." width="1916" height="821" loading="lazy">
-      <figcaption>The complete architecture from the paper.</figcaption>
-    </figure>
-  </div>
-</details>
 
 <section id="results" aria-labelledby="results-title">
   <h2 id="results-title">Results</h2>
@@ -99,21 +77,7 @@
     </table>
   </div>
   <p class="note">ResNet-50, 704 × 256 images. Runtime and peak inference memory: batch size one, NVIDIA A100, PyTorch FP32. Temporal frame counts differ by method.</p>
-  <details class="benchmark-details">
-    <summary>Additional benchmarks</summary>
-    <div class="benchmark-grid">
-      <div class="table-wrap"><table>
-        <caption>SurroundOcc</caption>
-        <thead><tr><th scope="col">Method</th><th scope="col">IoU (%) ↑</th><th scope="col">mIoU (%) ↑</th></tr></thead>
-        <tbody><tr><td>GaussianFormer-2</td><td>31.74</td><td>20.82</td></tr><tr><td>Inverse++</td><td>31.73</td><td>20.91</td></tr><tr class="ours"><td>GAP3D</td><td>37.17</td><td>24.37</td></tr></tbody>
-      </table></div>
-      <div class="table-wrap"><table>
-        <caption>OpenOccupancy</caption>
-        <thead><tr><th scope="col">Method</th><th scope="col">IoU (%) ↑</th><th scope="col">mIoU (%) ↑</th></tr></thead>
-        <tbody><tr><td>C-CONet</td><td>20.1</td><td>12.8</td></tr><tr><td>SparseOcc-Tang</td><td>21.8</td><td>14.1</td></tr><tr class="ours"><td>GAP3D</td><td>28.0</td><td>16.0</td></tr></tbody>
-      </table></div>
-    </div>
-  </details>
+  
 </section>
 
 <section id="bibtex" aria-labelledby="bibtex-title">
@@ -136,6 +100,6 @@
 
 <footer>Seoul National University &nbsp;·&nbsp; Sequor Robotics &nbsp;·&nbsp; <a href="https://doi.org/10.1109/LRA.2026.3752257">IEEE RA-L 2027</a></footer>
 </main>
-<script defer src="assets/site.js?v=20261209-simple"></script>
+<script defer src="assets/site.js?v=20261209-gallery"></script>
 </body>
 </html>
