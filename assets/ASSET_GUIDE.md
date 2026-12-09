@@ -17,8 +17,8 @@ scenes in `assets/scenes/scenes.json`. Scene IDs have the form `scene-0268`.
 Registry order determines previous/next arrow navigation.
 
 The five current clips use ground-truth occupancy context, 4.5× vertical aspect,
-and four height maps in each main video. New scene exports should contain all four
-height maps in the main video. Use the actual export manifest to update the
+and one height map per learned plane in each main video. Include the height map
+for each plane when exporting a new scene. Use the actual export manifest to update the
 following registry settings when replacing the media:
 
 | Website field | Manifest source |

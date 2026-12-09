@@ -46,11 +46,11 @@
 <section class="overview" id="overview" aria-labelledby="overview-title">
   <h2 id="overview-title">Overview</h2>
   <figure class="overview-teaser">
-    <video id="pipeline-teaser" autoplay muted loop playsinline controls preload="metadata" poster="assets/video/gap3d-pipeline-poster.png?v=20261209-bev-column" width="1920" height="608" aria-label="GAP3D overview showing camera images, one selected BEV grid cell across four adaptive planes, its voxel column filling from bottom to top by height-dependent splatting, and semantic occupancy">
+    <video id="pipeline-teaser" autoplay muted loop playsinline controls preload="metadata" poster="assets/video/gap3d-pipeline-poster.png?v=20261209-bev-column" width="1920" height="608" aria-label="GAP3D overview showing camera images, one selected BEV grid cell across the adaptive planes, its voxel column filling from bottom to top by height-dependent splatting, and semantic occupancy">
       <source src="assets/video/gap3d-pipeline.mp4?v=20261209-bev-column" type="video/mp4">
       <a href="assets/video/gap3d-pipeline.mp4">Watch the GAP3D pipeline animation.</a>
     </video>
-    <figcaption>The highlighted bird’s-eye-view (BEV) cell fixes the horizontal location (u, v). Its four plane features contribute to the voxel column directly above it. Each colored segment shows a plane’s share at that height. GAP3D performs this operation at every BEV cell.</figcaption>
+    <figcaption>The highlighted bird’s-eye-view (BEV) cell fixes the horizontal location (u, v). At that location, each plane contributes a feature to the same voxel column. Each colored segment shows a plane’s share at that height. GAP3D performs this operation at every BEV cell.</figcaption>
   </figure>
 </section>
 
@@ -63,9 +63,9 @@
   <h2 id="method-title">Method</h2>
   <figure>
     <a href="assets/fig2_framework.webp" aria-label="Open Figure 2 at full resolution">
-      <img src="assets/fig2_framework.webp" width="1916" height="821" loading="lazy" alt="Four ordered plane heights are predicted at each horizontal location. Gaussian weights along the vertical axis combine their features at each voxel.">
+      <img src="assets/fig2_framework.webp" width="1916" height="821" loading="lazy" alt="GAP3D predicts plane heights from the bottom up at each horizontal location. At each voxel height, Gaussian weights determine how much each plane contributes.">
     </a>
-    <figcaption><strong>Adaptive plane placement</strong> builds four feature planes from the bottom up. At each horizontal location, image features sampled at one plane help predict how far above it to place the next. For each voxel in the same column, <strong>geometry-aware splatting</strong> combines the four features using Gaussian weights centered at the plane heights, each with a learned vertical spread.</figcaption>
+    <figcaption><strong>Adaptive plane placement</strong> builds an ordered set of feature planes from the bottom up. At each horizontal location, image features sampled at one plane help predict how far above it to place the next. For each voxel in the same column, <strong>geometry-aware splatting</strong> combines the plane features using Gaussian weights centered at the plane heights, each with a learned vertical spread.</figcaption>
   </figure>
 </section>
 
@@ -105,14 +105,14 @@
     <figure class="scene-player" id="scene-gallery">
       <div class="scene-stage">
         <button type="button" id="scene-prev" class="scene-arrow" aria-label="Previous scene" aria-controls="scene-video" hidden>&#8249;</button>
-        <video id="scene-video" controls playsinline loop preload="metadata" src="assets/scenes/scene-0268/scene-0268.mp4?v=gt-layer65" poster="assets/scenes/scene-0268/scene-0268-poster.webp?v=gt-layer65" aria-label="GAP3D scene-0268: camera images, occupancy prediction, adaptive planes over ground truth, and four height maps">
+        <video id="scene-video" controls playsinline loop preload="metadata" src="assets/scenes/scene-0268/scene-0268.mp4?v=gt-layer65" poster="assets/scenes/scene-0268/scene-0268-poster.webp?v=gt-layer65" aria-label="GAP3D scene-0268: camera images, occupancy prediction, adaptive planes over ground truth, and per-plane height maps">
           <a id="scene-fallback" href="assets/scenes/scene-0268/scene-0268.mp4?v=gt-layer65">Watch scene-0268.</a>
         </video>
         <button type="button" id="scene-next" class="scene-arrow" aria-label="Next scene" aria-controls="scene-video" hidden>&#8250;</button>
       </div>
       <div id="scene-picker" role="group" aria-label="Choose a scene" hidden></div>
       <p class="video-status" id="scene-status" role="status" aria-live="polite" hidden></p>
-      <figcaption>Colored wireframes show the learned planes. The bottom row shows their four height maps. <span id="scene-occupancy-context">Gray markers show ground-truth occupied geometry for visualization only.</span> <span id="scene-scale">Vertical aspect: 4.5×.</span> <span id="scene-height-note" hidden>The height fields are available as a <a id="scene-height-link" href="assets/scenes/scene-0268/scene-0268-height-fields.mp4">separate video</a> in this earlier export.</span> <a id="scene-download" href="assets/scenes/scene-0268/scene-0268.mp4?v=gt-layer65">Open video</a></figcaption>
+      <figcaption>Colored wireframes show the learned planes. Each height map shows how one plane’s height varies across the scene. <span id="scene-occupancy-context">Gray markers show ground-truth occupied geometry for visualization only.</span> <span id="scene-scale">Vertical aspect: 4.5×.</span> <span id="scene-height-note" hidden>The height fields are available as a <a id="scene-height-link" href="assets/scenes/scene-0268/scene-0268-height-fields.mp4">separate video</a> in this earlier export.</span> <a id="scene-download" href="assets/scenes/scene-0268/scene-0268.mp4?v=gt-layer65">Open video</a></figcaption>
     </figure>
   </section>
 </section>
@@ -139,6 +139,6 @@
   Website layout inspired by the <a href="https://d4rt-paper.github.io/">D4RT project page</a>. Set in <a href="https://fonts.google.com/specimen/Google+Sans">Google Sans</a>.
 </footer>
 </main>
-<script defer src="assets/site.js?v=20261210-gt-layer65"></script>
+<script defer src="assets/site.js?v=20261210-plane-labels"></script>
 </body>
 </html>

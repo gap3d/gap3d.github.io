@@ -80,7 +80,7 @@
     video.poster = folder + scene.id + "-poster.webp?v=gt-layer65";
     video.src = folder + scene.id + ".mp4?v=gt-layer65";
     currentUrl = new URL(video.src, document.baseURI).href;
-    video.setAttribute("aria-label", "GAP3D " + scene.label + ": camera images, occupancy prediction, and adaptive planes" + (scene.heightFieldsIncluded ? " with four height maps" : ""));
+    video.setAttribute("aria-label", "GAP3D " + scene.label + ": camera images, occupancy prediction, and adaptive planes" + (scene.heightFieldsIncluded ? " with per-plane height maps" : ""));
     direct.href = video.src;
     fallback.href = video.src;
     fallback.textContent = "Watch " + scene.label + ".";
