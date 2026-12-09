@@ -10,41 +10,70 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gap3d.github.io/assets/fig2_framework.webp">
 <link rel="canonical" href="https://gap3d.github.io/">
-<link rel="stylesheet" href="assets/site.css?v=20261209-results">
+<link rel="stylesheet" href="assets/site.css?v=20261210-header">
 <title>GAP3D — Geometry-Aware Adaptive Planar Representations</title>
 </head>
 <body>
 <main class="page" id="top">
 <header class="hero">
-  <h1>GAP3D: Geometry-Aware Adaptive Planar Representations for 3D Occupancy Prediction</h1>
+  <h1>GAP3D: Geometry-Aware Adaptive Planar Representations <span class="title-ending">for 3D Occupancy Prediction</span></h1>
   <div class="authors" aria-label="Authors">
-    <span class="author-block"><a href="https://hong753.github.io/">Hongjung Lee</a>,</span>
-    <span class="author-block"><a href="https://choonsik93.github.io/">Jaegoo Choy</a>,</span>
-    <span class="author-block"><a href="https://howoongjun.github.io/">Howoong Jun</a>,</span>
-    <span class="author-block">Jeongwoo Oh,</span>
-    <span class="author-block">Songhwai Oh</span>
+    <span class="author-block"><a href="https://hong753.github.io/">Hongjung Lee</a><sup>1</sup>,</span>
+    <span class="author-block"><a href="https://choonsik93.github.io/">Jaegoo Choy</a><sup>2</sup>,</span>
+    <span class="author-block"><a href="https://howoongjun.github.io/">Howoong Jun</a><sup>1</sup>,</span>
+    <span class="author-block">Jeongwoo Oh<sup>2</sup>,</span>
+    <span class="author-block">Songhwai Oh<sup>2</sup></span>
   </div>
-  <p class="affiliation">Seoul National University &nbsp;·&nbsp; Sequor Robotics</p>
+  <div class="affiliations">
+    <p class="departments">
+      <span><sup>1</sup>Interdisciplinary Program in Artificial Intelligence</span>
+      <span><sup>2</sup>Department of Electrical and Computer Engineering</span>
+    </p>
+    <p>Automation and Systems Research Institute, Seoul National University · Sequor Robotics Inc.</p>
+  </div>
   <p class="venue">IEEE Robotics and Automation Letters (RA-L), 2027</p>
   <nav class="hero-actions" aria-label="Paper resources">
-    <a class="button primary" href="https://doi.org/10.1109/LRA.2026.3752257">Paper</a>
-    <a class="button" href="#bibtex">BibTeX</a>
+    <a class="resource-link" href="https://doi.org/10.1109/LRA.2026.3752257">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M5.5 2.5h8l5 5v14h-13z M13.5 2.5v5h5 M8.5 12h7 M8.5 16h5"/>
+      </svg>
+      Paper
+    </a>
+    <a class="resource-link" href="#BibTeX">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="currentColor">
+        <path d="M10.5 4.5C5.7 5.5 2.8 9 2.8 13.7v5.1h7.5v-7.5H6.5c.4-2.1 1.9-3.8 4.8-4.7z M21.1 4.5c-4.8 1-7.7 4.5-7.7 9.2v5.1h7.5v-7.5h-3.8c.4-2.1 1.9-3.8 4.8-4.7z"/>
+      </svg>
+      BibTeX
+    </a>
   </nav>
 </header>
 
-<figure class="overview-teaser" id="overview">
-  <video id="pipeline-teaser" autoplay muted loop playsinline controls preload="metadata" poster="assets/video/gap3d-pipeline-poster.png?v=20261209-bev-column" width="1920" height="608" aria-label="GAP3D overview showing camera images, one selected BEV grid cell across four adaptive planes, its voxel column filling from bottom to top by height-dependent splatting, and semantic occupancy">
-    <source src="assets/video/gap3d-pipeline.mp4?v=20261209-bev-column" type="video/mp4">
-    <a href="assets/video/gap3d-pipeline.mp4">Watch the GAP3D pipeline animation.</a>
-  </video>
-  <figcaption>The highlighted bird’s-eye-view (BEV) cell fixes the horizontal location (u, v). Its four plane features contribute to the voxel column directly above it. Each colored segment shows a plane’s share at that height. GAP3D performs this operation at every BEV cell.</figcaption>
-</figure>
+<section class="overview" id="overview" aria-labelledby="overview-title">
+  <h2 id="overview-title">Overview</h2>
+  <figure class="overview-teaser">
+    <video id="pipeline-teaser" autoplay muted loop playsinline controls preload="metadata" poster="assets/video/gap3d-pipeline-poster.png?v=20261209-bev-column" width="1920" height="608" aria-label="GAP3D overview showing camera images, one selected BEV grid cell across four adaptive planes, its voxel column filling from bottom to top by height-dependent splatting, and semantic occupancy">
+      <source src="assets/video/gap3d-pipeline.mp4?v=20261209-bev-column" type="video/mp4">
+      <a href="assets/video/gap3d-pipeline.mp4">Watch the GAP3D pipeline animation.</a>
+    </video>
+    <figcaption>The highlighted bird’s-eye-view (BEV) cell fixes the horizontal location (u, v). Its four plane features contribute to the voxel column directly above it. Each colored segment shows a plane’s share at that height. GAP3D performs this operation at every BEV cell.</figcaption>
+  </figure>
+</section>
 
 <section class="paper-abstract" id="abstract" aria-labelledby="abstract-title">
   <h2 id="abstract-title">Abstract</h2>
   <p>Reliable 3D occupancy prediction is essential for mobile robots and autonomous vehicles, where navigation and collision avoidance require reasoning about occupied and free space in the surrounding environment. Existing methods typically use dense voxel grids, compact feature maps, or sparse 3D representations, but driving scenes exhibit strongly non-uniform geometry along the vertical axis.</p>
   <p>We propose Geometry-Aware Adaptive Planar Representations (GAP3D), a structured representation that preserves regular horizontal coverage while adapting its vertical feature support to the observed scene. GAP3D constructs a small set of adaptive planes whose heights vary with the observed scene geometry, allowing vertical feature support to be allocated where it is most informative. Geometry-aware splatting then maps the resulting plane features into a fixed dense occupancy volume using Gaussian weights determined by their learned heights and spreads. This enables the intermediate representation to redistribute its limited vertical support according to scene geometry while retaining regular horizontal structure.</p>
   <p>GAP3D achieves 42.8 RayIoU on Occ3D-nuScenes at 9.0 FPS on an NVIDIA A100, outperforming the compared methods, and obtains strong results on SurroundOcc and OpenOccupancy. Controlled ablations further isolate the contributions of adaptive plane placement and geometry-aware splatting.</p>
+</section>
+
+<section class="method" id="method" aria-labelledby="method-title">
+  <h2 id="method-title">Method</h2>
+  <figure>
+    <a href="assets/fig2_framework.webp" aria-label="Open Figure 2 at full resolution">
+      <img src="assets/fig2_framework.webp" width="1916" height="821" loading="lazy" alt="Four ordered plane heights are predicted at each horizontal location. Gaussian weights along the vertical axis combine their features at each voxel.">
+    </a>
+    <figcaption>Starting at the bottom of each BEV column, GAP3D places each plane a learned fraction of the way toward the upper height limit. Each voxel combines the four plane features using Gaussian weights determined by the planes’ heights and vertical spreads.</figcaption>
+  </figure>
 </section>
 
 <section id="results" aria-labelledby="results-title">
@@ -96,8 +125,8 @@
 </section>
 
 <section id="bibtex" aria-labelledby="bibtex-title">
-  <div class="section-header">
-    <h2 id="bibtex-title">Citation</h2>
+  <div class="section-header" id="BibTeX">
+    <h2 id="bibtex-title">BibTeX</h2>
     <button class="copy-button" id="copy-bibtex" type="button">Copy BibTeX</button>
   </div>
   <pre id="citation">@article{lee2027gap3d,
