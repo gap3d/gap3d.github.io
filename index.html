@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gap3d.github.io/assets/fig2_framework.webp">
 <link rel="canonical" href="https://gap3d.github.io/">
-<link rel="stylesheet" href="assets/site.css?v=20261209-abstract">
+<link rel="stylesheet" href="assets/site.css?v=20261209-abstract-band">
 <title>GAP3D — Geometry-Aware Adaptive Planar Representations</title>
 </head>
 <body>
@@ -34,11 +34,11 @@
 </header>
 
 <figure class="overview-teaser" id="overview">
-  <video id="pipeline-teaser" autoplay muted loop playsinline controls preload="metadata" poster="assets/video/gap3d-pipeline-poster.png?v=20261209-height-maps" width="1920" height="608" aria-label="GAP3D overview showing camera images, four learned planes, height-dependent splatting weights, and semantic occupancy">
-    <source src="assets/video/gap3d-pipeline.mp4?v=20261209-height-maps" type="video/mp4">
+  <video id="pipeline-teaser" autoplay muted loop playsinline controls preload="metadata" poster="assets/video/gap3d-pipeline-poster.png?v=20261209-gaussian-segments" width="1920" height="608" aria-label="GAP3D overview showing camera images, four adaptive planes, a voxel column filling from bottom to top by height-dependent splatting, and semantic occupancy">
+    <source src="assets/video/gap3d-pipeline.mp4?v=20261209-gaussian-segments" type="video/mp4">
     <a href="assets/video/gap3d-pipeline.mp4">Watch the GAP3D pipeline animation.</a>
   </video>
-  <figcaption>At one horizontal location, the four colored points mark the learned plane heights. The curves show how much each plane contributes to a voxel at each height. The surfaces approximate the four height maps in Fig. 3. Splatting weights are illustrative.</figcaption>
+  <figcaption>The four points mark plane heights at one horizontal location. Each curve shows a Gaussian centered on its plane height. As the voxel column fills, the width of each colored segment shows that plane’s share of the weighted feature sum. Surface shapes approximate Fig. 3, and the Gaussian spreads are illustrative.</figcaption>
 </figure>
 
 <section class="paper-abstract" id="abstract" aria-labelledby="abstract-title">
@@ -51,19 +51,19 @@
 <section id="visualizations" aria-labelledby="visualizations-title">
   <div class="section-header">
     <h2 id="visualizations-title">Scene results</h2>
-    <span id="scene-label" aria-live="polite" aria-atomic="true">scene-0268 · 1 / 2</span>
+    <span id="scene-label" aria-live="polite" aria-atomic="true">scene-0268 · 1 / 5</span>
   </div>
   <figure class="scene-player" id="scene-gallery">
     <div class="scene-stage">
       <button type="button" id="scene-prev" class="scene-arrow" aria-label="Previous scene" aria-controls="scene-video" hidden>&#8249;</button>
-      <video id="scene-video" controls playsinline loop preload="metadata" src="assets/scenes/scene-0268/scene-0268.mp4" poster="assets/scenes/scene-0268/scene-0268-poster.webp" aria-label="GAP3D scene-0268: camera inputs, semantic occupancy, and adaptive planes">
-        <a id="scene-fallback" href="assets/scenes/scene-0268/scene-0268.mp4">Watch scene-0268.</a>
+      <video id="scene-video" controls playsinline loop preload="metadata" src="assets/scenes/scene-0268/scene-0268.mp4?v=gt-heights" poster="assets/scenes/scene-0268/scene-0268-poster.webp?v=gt-heights" aria-label="GAP3D scene-0268: camera images, occupancy prediction, adaptive planes over ground truth, and four height maps">
+        <a id="scene-fallback" href="assets/scenes/scene-0268/scene-0268.mp4?v=gt-heights">Watch scene-0268.</a>
       </video>
       <button type="button" id="scene-next" class="scene-arrow" aria-label="Next scene" aria-controls="scene-video" hidden>&#8250;</button>
     </div>
     <div id="scene-picker" role="group" aria-label="Choose a scene" hidden></div>
     <p class="video-status" id="scene-status" role="status" aria-live="polite" hidden></p>
-    <figcaption>Colored wireframes show the learned planes. <span id="scene-occupancy-context">Gray points show predicted occupied voxel centers.</span> <span id="scene-scale">Vertical aspect: 3×.</span> <span id="scene-height-note">The height fields are available as a <a id="scene-height-link" href="assets/scenes/scene-0268/scene-0268-height-fields.mp4">separate video</a> in this earlier export.</span> <a id="scene-download" href="assets/scenes/scene-0268/scene-0268.mp4">Open video</a></figcaption>
+    <figcaption>Colored wireframes show the learned planes. The bottom row shows their four height maps. <span id="scene-occupancy-context">Gray markers show ground-truth occupied geometry for visualization only.</span> <span id="scene-scale">Vertical aspect: 4.5×.</span> <span id="scene-height-note" hidden>The height fields are available as a <a id="scene-height-link" href="assets/scenes/scene-0268/scene-0268-height-fields.mp4">separate video</a> in this earlier export.</span> <a id="scene-download" href="assets/scenes/scene-0268/scene-0268.mp4?v=gt-heights">Open video</a></figcaption>
   </figure>
   
 </section>
@@ -107,6 +107,6 @@
 
 <footer>Seoul National University &nbsp;·&nbsp; Sequor Robotics &nbsp;·&nbsp; <a href="https://doi.org/10.1109/LRA.2026.3752257">IEEE RA-L 2027</a></footer>
 </main>
-<script defer src="assets/site.js?v=20261209-scene-picker"></script>
+<script defer src="assets/site.js?v=20261209-five-scenes"></script>
 </body>
 </html>

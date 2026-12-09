@@ -16,8 +16,8 @@ Upload each scene's video and poster to `assets/scenes/<scene_name>/` as
 scenes in `assets/scenes/scenes.json`. Scene IDs have the form `scene-0268`.
 Registry order determines previous/next arrow navigation.
 
-The two existing clips use predicted occupancy context, 3× vertical aspect,
-and separate height-field videos. New scene exports should contain all four
+The five current clips use ground-truth occupancy context, 4.5× vertical aspect,
+and four height maps in each main video. New scene exports should contain all four
 height maps in the main video. Use the actual export manifest to update the
 following registry settings when replacing the media:
 
@@ -39,3 +39,4 @@ repository. Its default output directory is
 `<exp_dir>/website_exports/<scene_name>/`; `--load_ema` reads EMA predictions.
 The exporter does not run inference. Keep raw caches, checkpoint paths, and
 the local video manifest out of this public repository.
+

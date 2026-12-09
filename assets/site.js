@@ -26,10 +26,10 @@
   }
   respectMotion();
   if (motion && motion.addEventListener) motion.addEventListener("change", respectMotion);
-  var scenes = [
-    {id:"scene-0268", label:"scene-0268", verticalExaggeration:3, occupiedVoxelContext:true, heightFieldsIncluded:false},
-    {id:"scene-0103", label:"scene-0103", verticalExaggeration:3, occupiedVoxelContext:true, heightFieldsIncluded:false}
-  ];
+  var scenes = ["scene-0268", "scene-0103", "scene-0016", "scene-0553", "scene-0035"].map(function (id) {
+    return {id:id, label:id, verticalExaggeration:4.5, occupiedVoxelContext:true,
+      contextSource:"gt", heightFieldsIncluded:true};
+  });
   var selectedId = "scene-0268";
   var currentUrl = video ? new URL(video.getAttribute("src"), document.baseURI).href : "";
   var resumeAfterLoad = false;
@@ -77,10 +77,10 @@
     var folder = "assets/scenes/" + scene.id + "/";
     resumeAfterLoad = (resumeAfterLoad || (!video.paused && !video.ended)) && !(motion && motion.matches);
     video.pause();
-    video.poster = folder + scene.id + "-poster.webp";
-    video.src = folder + scene.id + ".mp4";
+    video.poster = folder + scene.id + "-poster.webp?v=gt-heights";
+    video.src = folder + scene.id + ".mp4?v=gt-heights";
     currentUrl = new URL(video.src, document.baseURI).href;
-    video.setAttribute("aria-label", "GAP3D " + scene.label + ": camera inputs, semantic occupancy, and adaptive planes");
+    video.setAttribute("aria-label", "GAP3D " + scene.label + ": camera images, occupancy prediction, and adaptive planes" + (scene.heightFieldsIncluded ? " with four height maps" : ""));
     direct.href = video.src;
     fallback.href = video.src;
     fallback.textContent = "Watch " + scene.label + ".";

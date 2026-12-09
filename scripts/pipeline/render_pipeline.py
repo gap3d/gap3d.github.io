@@ -3,9 +3,8 @@
 The camera and occupancy panels are displayed crops from Fig. 3 of the final
 paper. Intermediate feature geometry and time progression are illustrative.
 No prediction pixels are synthesized, repainted, or geometrically warped.
-All highlighted positions stay fixed. Animation reveals feature support,
-one selected column, and a height-conditioned feature combination; it does
-not represent object motion, an inference timer, or particle transport.
+The marked horizontal location stays fixed. The curves show Gaussian affinities.
+Each voxel row shows the relative contributions to the weighted feature sum.
 Run: python render_pipeline.py --stills | --video
 """
 from pathlib import Path
@@ -196,52 +195,79 @@ def draw_planes(c, t):
     c.text((644, 555), 'Each grid location has its own heights.', 20, MUTED, anchor='ma')
 
 
+def affinities(z):
+    return np.exp(-.5*((np.asarray(z)[..., None]-CENTERS)/SPREADS)**2)
+
+
 def weights(z):
-    raw = np.exp(-.5*((np.asarray(z)[..., None]-CENTERS)/SPREADS)**2)
+    raw = affinities(z)
     return raw / raw.sum(axis=-1, keepdims=True)
 
 
+# Occ3D-nuScenes uses 16 vertical bins. Hold each discrete reveal for seven frames.
+VOXEL_BINS = 16
+SPLAT_START_FRAME = 46
+FRAMES_PER_BIN = 7
+SPLAT_FINISH = (SPLAT_START_FRAME + VOXEL_BINS * FRAMES_PER_BIN) / FPS
+
+
 def draw_splatting(c, t):
-    left, right, top, bottom = 1017, 1209, 116, 459
+    left, right, top, bottom = 1013, 1198, 116, 459
+    dz = (bottom-top)/VOXEL_BINS
     def y(z):
-        return bottom - z*(bottom-top)
-    reveal = amount(t, 2.3, 1.2)
+        return bottom - dz/2 - z*(bottom-top-dz)
+    reveal = amount(t, 1.35, .55)
     c.text((left, 83), 'Height', 19, MUTED, anchor='ma')
+    zs = np.linspace(0, 1, 220)
+    curves = [[(left + float(a)*(right-left), y(z)) for z, a in zip(zs, profile)]
+              for profile in affinities(zs).T]
+    transparent_ink = ImageDraw.Draw(c.im, 'RGBA')
+    for color, curve in zip(COLORS, curves):
+        polygon = [(left, y(0)), *curve, (left, y(1))]
+        transparent_ink.polygon([(round(x*S), round(h*S)) for x, h in polygon],
+                                fill=(*color, 32))
     c.line([(left, top), (left, bottom), (right, bottom)], MUTED, 1.4)
-    zs = np.linspace(0, 1, 160)
-    for k, curve in enumerate(weights(zs).T):
+    for k, points in enumerate(curves):
         color = COLORS[k]
+        c.line(points, blend(color, .80 + .20*reveal), 3.0)
         c.circle((left, y(CENTERS[k])), 5.2, color, outline='white', width=1)
         c.text((left-13, y(CENTERS[k])-11), f'P{k+1}', 20, color, True, anchor='ra')
-        points = [(left + w*(right-left), y(z)) for z, w in zip(zs, curve)]
-        c.line(points, blend(color, .67+.33*reveal), 3.0)
     c.text((left, bottom+6), '0', 17, MUTED, anchor='ma')
     c.text((right, bottom+6), '1', 17, MUTED, anchor='ma')
-    c.text(((left+right)/2, bottom+33), 'Plane weight', 20, INK, anchor='ma')
+    c.text(((left+right)/2, bottom+33), 'Gaussian weight', 20, INK, anchor='ma')
 
-    bins, selected = 22, 10
-    dz = (bottom-top)/bins
-    zq = (selected+.5)/bins
-    column_left, column_right = 1316, 1391
-    mix = amount(t, 3.7, .85)
-    fill = amount(t, 4.6, 1.15)
-    for j in range(bins):
-        z = (j+.5)/bins
-        rgb = tuple(np.rint(weights(z) @ np.asarray(COLORS)).astype(int))
-        opacity = .53+.44*(mix if j == selected else fill)
-        c.rect((column_left, y(z)-dz/2, column_right, y(z)+dz/2-1.4), blend(rgb, opacity))
-    yy = y(zq)
-    c.line([(left, yy), (right+8, yy)], blend(INK, .39+.27*mix), 1.5)
-    for k, w in enumerate(weights(zq)):
-        c.circle((left+w*(right-left), yy), 4.3, COLORS[k], outline='white', width=1)
-    c.arrow(right+16, column_left-11, yy, .38+.62*mix)
-    c.rect((column_left-3, yy-dz/2-2, column_right+3, yy+dz/2+1), None, blend(INK, .62+.38*mix), 2)
+    column_left, column_right = 1290, 1404
+    step = (round(t*FPS) - SPLAT_START_FRAME) // FRAMES_PER_BIN
+    c.rect((column_left, top, column_right, bottom), None, RULE, 1.3)
+    for j in range(VOXEL_BINS):
+        z = j / (VOXEL_BINS-1)
+        upper = y(z) - dz/2
+        if j <= step:
+            # Keep the four feature contributions distinguishable within each row.
+            # Use contiguous half-open pixel spans so neither overlaps nor gaps alter widths.
+            x0, x1 = (column_left+1)*S, (column_right-1)*S
+            limits = x0 + np.rint(np.r_[0, np.cumsum(weights(z))]*(x1-x0)).astype(int)
+            for color, x_start, x_stop in zip(COLORS, limits[:-1], limits[1:]):
+                if x_stop > x_start:
+                    c.d.rectangle((int(x_start), round((upper+1)*S), int(x_stop)-1,
+                                   round((upper+dz-1)*S)), fill=color)
+        elif j > 0:
+            c.line([(column_left, upper+dz), (column_right, upper+dz)], RULE, .8)
+
+    if 0 <= step < VOXEL_BINS:
+        z = step / (VOXEL_BINS-1)
+        yy = y(z)
+        c.line([(left, yy), (right+8, yy)], blend(INK, .64), 1.5)
+        for k, w in enumerate(affinities(z)):
+            c.circle((left+w*(right-left), yy), 4.3, COLORS[k], outline='white', width=1)
+        c.arrow(right+16, column_left-11, yy, 1.)
+        c.rect((column_left-3, yy-dz/2-1, column_right+3, yy+dz/2+1), None, INK, 1.8)
     c.text(((column_left+column_right)/2, bottom+33), 'Voxel features', 20, INK, anchor='ma')
-    c.text((1195, 553), 'Weights depend on plane height and spread.', 20, MUTED, anchor='ma')
+    c.text((1195, 553), 'Segment width shows each plane’s normalized weight.', 20, MUTED, anchor='ma')
 
 
 def draw_output(c, t):
-    c.picture(PREDICTION, (1485, 169, 405, 229), .86+.14*amount(t, 5.7, .7))
+    c.picture(PREDICTION, (1485, 169, 405, 229), .86+.14*amount(t, SPLAT_FINISH, .55))
     c.text((1688, 536), 'Predicted voxel classes', 21, INK, anchor='ma')
 
 
@@ -250,27 +276,25 @@ def frame(t):
     for x, title in [(177, 'Camera images'), (644, 'Adaptive planes'),
                      (1192, 'Geometry-aware splatting'), (1688, 'Semantic occupancy')]:
         heading(c, x, title)
-    # Emphasis returns smoothly to the initial state at the loop boundary.
-    phase = min(t, max(0, (DURATION-t)*6))
     draw_images(c)
-    draw_planes(c, phase)
-    draw_splatting(c, phase)
-    draw_output(c, phase)
-    for left, right, start in [(346, 392, .2), (865, 933, 2.3), (1422, 1468, 5.7)]:
-        c.arrow(left, right, 292, .4 + .6*amount(phase, start))
+    draw_planes(c, t)
+    draw_splatting(c, t)
+    draw_output(c, t)
+    for left, right, start in [(346, 392, .2), (865, 933, 1.35), (1422, 1468, SPLAT_FINISH)]:
+        c.arrow(left, right, 292, .4 + .6*amount(t, start))
     return c.finish()
 
 
 def stills():
-    for t in (0,2,4,6):
+    for t in (0,3,5,7):
         p=ROOT/f'keyframe-{t:02d}.png'
         frame(t).save(p)
         print(p,flush=True)
-    poster = frame(6.5)
+    poster = frame((SPLAT_START_FRAME + 8*FRAMES_PER_BIN + 3)/FPS)
     poster.thumbnail((1440, 456), Image.Resampling.LANCZOS)
     poster.save(ROOT/'gap3d-pipeline-poster.png', optimize=True)
     thumb=[]
-    for t in (0,2,4,6):
+    for t in (0,3,5,7):
         im=Image.open(ROOT/f'keyframe-{t:02d}.png')
         im.thumbnail((W//2,H//2))
         thumb.append(im)

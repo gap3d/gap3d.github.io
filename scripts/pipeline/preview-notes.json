@@ -35,8 +35,8 @@
     839
   ],
   "intermediate_geometry": "Approximate surface shapes from a shared crop of Fig. 3(f1–f4). Each of the 17 × 17 mesh nodes averages digitized contour colors on the common color scale; a one-cell smoothing filter reduces banding.",
-  "splatting_curves": "Gaussian affinities normalized across the four planes. Centers match the selected mesh column. The four spreads are illustrative.",
-  "motion": "The four plane surfaces remain visible throughout. Emphasis moves from a fixed horizontal location to its plane weights, a selected voxel height, and the reconstructed column.",
+  "splatting_curves": "Unnormalized Gaussian affinity profiles centered at the four selected heights, plotted with translucent fills. Gaussian spreads are illustrative.",
+  "motion": "The voxel column fills from bottom to top. Curve markers show the four raw affinities at each voxel center. Plane-colored segment widths show their normalized proportions in the feature sum.",
   "run": "python render_pipeline.py --stills --video",
   "dependencies": [
     "Python 3",

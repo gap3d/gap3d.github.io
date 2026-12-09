@@ -18,20 +18,17 @@ uses native playback controls, and motion preferences are respected.
 
 Upload each scene to `assets/scenes/<scene_name>/`, with the video named
 `<scene_name>.mp4` and its poster `<scene_name>-poster.webp`. Add the scene ID
-to `assets/scenes/scenes.json` to include it in the gallery. The first video works without JavaScript, and both
+to `assets/scenes/scenes.json` to include it in the gallery. The first video works without JavaScript, and all five
 scene entries are available if the registry request fails. See [the media guide](assets/ASSET_GUIDE.md).
 
-The current scene videos preserve the supplied predictions and frame timing.
-Their panels were cropped with fixed bounds shared across both scenes and
-rearranged using `scripts/reframe_scene_videos.py`. These earlier exports have separate height-field videos. New exports should include
-the height maps in the main video, with display metadata updated in the registry.
+The five scene videos show the six camera inputs, predicted semantic occupancy, learned planes over ground-truth geometry at 4.5× vertical aspect, and four synchronized height maps.
 
 ## Overview animation source
 
 `scripts/pipeline/render_pipeline.py` reproduces the explanatory animation from
 the included paper figure. It requires Python with NumPy and Pillow, and FFmpeg.
 The inputs and final occupancy are exact paper-image crops. Surface shapes approximate the four learned height maps in Fig. 3(f1–f4), sampled on a shared grid. The Gaussian spreads and timing are illustrative. The four panels connect camera images, learned plane heights at a selected horizontal location,
-normalized splatting weights at that location, and the final semantic occupancy.
+Gaussian profiles and their normalized contributions to each voxel feature, and the final semantic occupancy.
 
 ```bash
 python scripts/pipeline/render_pipeline.py --stills --video
