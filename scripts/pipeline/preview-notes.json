@@ -36,7 +36,7 @@
   ],
   "intermediate_geometry": "Approximate surface shapes from a shared crop of Fig. 3(f1–f4). Each of the 17 × 17 mesh nodes averages digitized contour colors on the common color scale; a one-cell smoothing filter reduces banding.",
   "splatting_curves": "Unnormalized Gaussian affinity profiles centered at the four selected heights, plotted with translucent fills. Gaussian spreads are illustrative.",
-  "motion": "The voxel column fills from bottom to top. Curve markers show the four raw affinities at each voxel center. Plane-colored segment widths show their normalized proportions in the feature sum.",
+  "motion": "A top-view locator and outlined column mark one BEV cell across the four surfaces. Gaussian curve markers and voxel rows use that same cell. Its column fills bottom to top with segment widths proportional to the normalized plane weights.",
   "run": "python render_pipeline.py --stills --video",
   "dependencies": [
     "Python 3",

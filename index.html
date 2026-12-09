@@ -34,11 +34,11 @@
 </header>
 
 <figure class="overview-teaser" id="overview">
-  <video id="pipeline-teaser" autoplay muted loop playsinline controls preload="metadata" poster="assets/video/gap3d-pipeline-poster.png?v=20261209-gaussian-segments" width="1920" height="608" aria-label="GAP3D overview showing camera images, four adaptive planes, a voxel column filling from bottom to top by height-dependent splatting, and semantic occupancy">
-    <source src="assets/video/gap3d-pipeline.mp4?v=20261209-gaussian-segments" type="video/mp4">
+  <video id="pipeline-teaser" autoplay muted loop playsinline controls preload="metadata" poster="assets/video/gap3d-pipeline-poster.png?v=20261209-bev-column" width="1920" height="608" aria-label="GAP3D overview showing camera images, one selected BEV grid cell across four adaptive planes, its voxel column filling from bottom to top by height-dependent splatting, and semantic occupancy">
+    <source src="assets/video/gap3d-pipeline.mp4?v=20261209-bev-column" type="video/mp4">
     <a href="assets/video/gap3d-pipeline.mp4">Watch the GAP3D pipeline animation.</a>
   </video>
-  <figcaption>The four points mark plane heights at one horizontal location. Each curve shows a Gaussian centered on its plane height. As the voxel column fills, the width of each colored segment shows that plane’s share of the weighted feature sum. Surface shapes approximate Fig. 3, and the Gaussian spreads are illustrative.</figcaption>
+  <figcaption>The highlighted bird’s-eye-view (BEV) cell fixes the horizontal location (u, v). Its four plane features contribute to the voxel column directly above it. Each colored segment shows a plane’s share at that height. GAP3D performs this operation at every BEV cell. Surface shapes approximate Fig. 3, and the Gaussian spreads are illustrative.</figcaption>
 </figure>
 
 <section class="paper-abstract" id="abstract" aria-labelledby="abstract-title">

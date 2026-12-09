@@ -3,7 +3,7 @@
 The camera and occupancy panels are displayed crops from Fig. 3 of the final
 paper. Intermediate feature geometry and time progression are illustrative.
 No prediction pixels are synthesized, repainted, or geometrically warped.
-The marked horizontal location stays fixed. The curves show Gaussian affinities.
+The marked BEV cell supplies the four features for the illustrated voxel column. The curves show Gaussian affinities.
 Each voxel row shows the relative contributions to the weighted feature sum.
 Run: python render_pipeline.py --stills | --video
 """
@@ -179,20 +179,48 @@ def draw_images(c):
 
 
 def draw_planes(c, t):
-    for u in np.linspace(0, 1, 9):
-        c.line([project(u, 0, .15), project(u, 1, .15)], RULE, 1)
-    for v in np.linspace(0, 1, 9):
-        c.line([project(0, v, .15), project(1, v, .15)], RULE, 1)
+    n = GRID_CELLS
+    u, v = COLUMN_U/n, COLUMN_V/n
+    floor = .15
+    # Sample positions are cell centers. Draw their boundaries half a step away.
+    boundaries = (np.arange(n + 2) - .5) / n
+    lo, hi = boundaries[0], boundaries[-1]
+    for edge in boundaries:
+        c.line([project(edge, lo, floor), project(edge, hi, floor)], RULE, .8)
+        c.line([project(lo, edge, floor), project(hi, edge, floor)], RULE, .8)
     for k in range(4):
         mesh(c, k, amount(t, .25 + k*.35, .50))
-    pts = [project(COLUMN_U/GRID_CELLS, COLUMN_V/GRID_CELLS, z) for z in CENTERS]
-    highlight = .54 + .46*amount(t, 1.8, .6)
-    c.line(pts, 'white', 7)
-    c.line(pts, blend(INK, highlight), 2.5)
-    for k, pt in enumerate(pts):
-        c.circle(pt, 6.5, COLORS[k], outline='white', width=2)
-    c.text((644, 522), 'Four learned heights at one (x, y)', 22, INK, anchor='ma')
-    c.text((644, 555), 'Each grid location has its own heights.', 20, MUTED, anchor='ma')
+
+    # Show the footprint and the same two vertical edges across all four surfaces.
+    half = .5 / n
+    corners = [(u-half, v-half), (u+half, v-half),
+               (u+half, v+half), (u-half, v+half)]
+    footprint = [project(x, y, floor) for x, y in corners]
+    for side in (1, 3):
+        x, y = corners[side]
+        rail = [project(x, y, floor), project(x, y, CENTERS[-1])]
+        c.line(rail, 'white', 3.6)
+        c.line(rail, blend(INK, .72), 1.6)
+    c.poly(footprint, INK, 'white', 1.1)
+    points = [project(u, v, z) for z in CENTERS]
+    for k, (z, point) in enumerate(zip(CENTERS, points)):
+        ring = [project(x, y, z) for x, y in corners]
+        c.poly(ring, COLORS[k], 'white', 1.8)
+        c.line(ring + ring[:1], INK, 1.1)
+        c.circle(point, 3.4, COLORS[k], outline='white', width=1)
+
+    # Enlarged top view of the 5 x 5 neighborhood centered on the selected cell.
+    left, top, pitch = 480, 522, 13
+    mid_x, mid_y = left + 2.5*pitch, top + 2.5*pitch
+    p = project(u, v, floor)
+    c.line([p, (p[0], 510), (mid_x, 510), (mid_x, top)], MUTED, 1.5)
+    c.rect((left, top, left + 5*pitch, top + 5*pitch), 'white')
+    for i in range(6):
+        c.line([(left+i*pitch, top), (left+i*pitch, top+5*pitch)], blend(MUTED, .6), 1.1)
+        c.line([(left, top+i*pitch), (left+5*pitch, top+i*pitch)], blend(MUTED, .6), 1.1)
+    c.rect((mid_x-pitch/2, mid_y-pitch/2, mid_x+pitch/2, mid_y+pitch/2), INK)
+    c.text((562, 525), 'One BEV cell (u, v)', 22, INK, True)
+    c.text((562, 556), 'Top view of the local grid', 19, MUTED)
 
 
 def affinities(z):
@@ -262,7 +290,7 @@ def draw_splatting(c, t):
             c.circle((left+w*(right-left), yy), 4.3, COLORS[k], outline='white', width=1)
         c.arrow(right+16, column_left-11, yy, 1.)
         c.rect((column_left-3, yy-dz/2-1, column_right+3, yy+dz/2+1), None, INK, 1.8)
-    c.text(((column_left+column_right)/2, bottom+33), 'Voxel features', 20, INK, anchor='ma')
+    c.text(((column_left+column_right)/2, bottom+33), 'Voxel column at (u, v)', 20, INK, anchor='ma')
     c.text((1195, 553), 'Segment width shows each plane’s normalized weight.', 20, MUTED, anchor='ma')
 
 
