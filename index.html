@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gap3d.github.io/assets/gap3d.webp">
 <link rel="canonical" href="https://gap3d.github.io/">
-<link rel="stylesheet" href="assets/site.css?v=20261209-title-fix">
+<link rel="stylesheet" href="assets/site.css?v=20261209-visual-teaser">
 <title>GAP3D — Geometry-Aware Adaptive Planar Representations</title>
 </head>
 <body>
@@ -47,23 +47,10 @@
     <a class="btn secondary" href="#bibtex">BibTeX</a>
   </div>
 </header>
-<section class="spotlight" id="overview" aria-labelledby="spotlight-title" style="margin-top:0">
-  <div class="spotlight-copy">
-    <span class="section-kicker">The central idea</span>
-    <h2 id="spotlight-title">A regular grid, with adaptive vertical support.</h2>
-    <p>Driving scenes have highly non-uniform vertical structure. GAP3D retains the convenience of a horizontal grid while learning the heights at which image-derived features should be represented—then maps those features to dense 3D semantic occupancy.</p>
-    <ul class="spotlight-steps"><li>Camera-based</li><li>Ordered adaptive planes</li><li>Geometry-aware splatting</li></ul>
-  </div>
-  <figure class="spotlight-figure">
-    <img src="assets/gap3d.webp" alt="Four learned adaptive feature planes with varying heights superimposed on a driving scene." width="632" height="414" fetchpriority="high">
-    <figcaption>Existing adaptive-plane illustration. A scene-rendered teaser can replace this image when the additional visualizations are exported.</figcaption>
-  </figure>
-</section>
-<div class="stats" aria-label="Occ3D-nuScenes performance">
-  <div class="stat"><strong>42.8</strong><span>RayIoU (%) · Occ3D-nuScenes</span></div>
-  <div class="stat"><strong>9.0 FPS</strong><span>Inference · NVIDIA A100</span></div>
-  <div class="stat"><strong>5.4 GB</strong><span>Peak inference memory</span></div>
-</div>
+<figure class="overview-teaser" id="overview" aria-labelledby="overview-caption">
+  <img src="assets/fig2_framework.webp" alt="GAP3D method: ordered adaptive plane placement, scene-adaptive planar feature surfaces, geometry-aware Gaussian splatting along height, and resulting 3D semantic occupancy." width="1916" height="821" fetchpriority="high">
+  <figcaption id="overview-caption"><strong>GAP3D</strong> learns scene-adaptive vertical feature support and reconstructs dense 3D semantic occupancy through geometry-aware splatting.</figcaption>
+</figure>
 
 <section id="video" aria-labelledby="video-title">
   <div class="section-heading">
@@ -101,16 +88,6 @@
     <h2 id="method-title">From images to dense occupancy</h2>
     <p class="lead">Rather than fixing feature support at uniformly spaced heights, GAP3D learns a compact set of vertically adaptive planes, processes their spatial context, and splats the resulting features into a dense 3D volume.</p>
   </div>
-  <figure class="section-image">
-    <div class="media-frame wide">
-      <img src="assets/method.webp" alt="GAP3D method figure showing ordered plane placement, context modeling, and Gaussian weighting for voxel reconstruction." data-reveal hidden loading="eager">
-      <div class="media-fallback" data-fallback>
-        <svg class="media-icon" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 30 26 37 43 30 23 23 6 30Zm0-9 20 7 17-7M6 12l20 7 17-7L23 5 6 12Z"/></svg>
-        <strong>Method overview figure</strong><span>Paper figure slot — assets/method.webp</span>
-      </div>
-    </div>
-    <figcaption>GAP3D pipeline: geometry-aware adaptive plane placement, spatial context modeling, and splatting to a fixed dense occupancy volume.</figcaption>
-  </figure>
   <div class="method-flow" aria-label="Three stages of GAP3D">
     <div class="method-step"><span class="step-index">STEP 01</span><h3>Adaptive plane placement</h3><p>Predict bounded, ordered plane heights and sample multiview image features at the resulting spatial anchors.</p></div>
     <div class="method-step"><span class="step-index">STEP 02</span><h3>Context modeling</h3><p>Model spatial interactions within and across planes with three-dimensional positional information.</p></div>
@@ -241,6 +218,11 @@
     <div class="section-kicker">Experiments</div>
     <h2 id="results-title">Quantitative results</h2>
     <p class="lead">GAP3D is evaluated on three camera-based semantic occupancy benchmarks, with accuracy, runtime, and memory comparisons on Occ3D-nuScenes.</p>
+  </div>
+  <div class="stats" aria-label="Occ3D-nuScenes performance">
+    <div class="stat"><strong>42.8</strong><span>RayIoU (%) · Occ3D-nuScenes</span></div>
+    <div class="stat"><strong>9.0 FPS</strong><span>Inference · NVIDIA A100</span></div>
+    <div class="stat"><strong>5.4 GB</strong><span>Peak inference memory</span></div>
   </div>
   <div class="table-wrap results-block">
     <table><caption>Occ3D-nuScenes · Accuracy and efficiency</caption>

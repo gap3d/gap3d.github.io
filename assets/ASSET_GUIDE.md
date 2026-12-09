@@ -2,9 +2,13 @@
 
 The site automatically replaces media placeholders when files are present at the paths below. No HTML edits are required for the standard assets.
 
+## Main teaser (already uploaded)
+
+- assets/fig2_framework.webp — user-provided, full-width GAP3D method visualization shown directly beneath the paper title.
+
 ## Paper figures (already extracted from the final RA-L PDF)
 
-- assets/method.webp — method overview
+- assets/method.webp — alternate/cropped method overview (not shown by default; main framework is the teaser)
 - assets/qualitative.webp — paper qualitative comparison
 - assets/efficiency.webp — accuracy–efficiency sweep
 - assets/motivation.webp — original Figure 1 (not used as the website's hero)
