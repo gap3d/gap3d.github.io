@@ -77,8 +77,8 @@
     var folder = "assets/scenes/" + scene.id + "/";
     resumeAfterLoad = (resumeAfterLoad || (!video.paused && !video.ended)) && !(motion && motion.matches);
     video.pause();
-    video.poster = folder + scene.id + "-poster.webp?v=gt-lighter-1";
-    video.src = folder + scene.id + ".mp4?v=gt-lighter-1";
+    video.poster = folder + scene.id + "-poster.webp?v=gt64-jarvis";
+    video.src = folder + scene.id + ".mp4?v=gt64-jarvis";
     currentUrl = new URL(video.src, document.baseURI).href;
     video.setAttribute("aria-label", "GAP3D " + scene.label + ": camera images, occupancy prediction, and adaptive planes" + (scene.heightFieldsIncluded ? " with four height maps" : ""));
     direct.href = video.src;
