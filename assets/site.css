@@ -30,7 +30,7 @@ button,select{font:inherit}
 figure{margin:0}
 video,img{display:block;max-width:100%;height:auto}
 video{width:100%;background:#fff}
-.overview h2,.method h2{margin-bottom:16px}
+.overview h2,.paper-abstract h2,.method h2{margin-bottom:16px}
 .method img{width:100%}
 .method figure>a{display:block}
 .method figcaption{max-width:880px;margin:16px auto 0;text-align:left;color:var(--body);font-size:1rem;line-height:1.65}
@@ -44,12 +44,12 @@ figcaption{margin:9px auto 0;max-width:960px;color:var(--muted);font-size:13px;l
   background: #f8f9fa;
 }
 .page > section + section { margin-top: 28px; }
-.paper-abstract h2{text-align:center;margin-bottom:16px}
 .paper-abstract p{max-width:880px;margin:0 auto;line-height:1.7}
 #visualizations{margin-top:32px}
 h2{margin:0;color:var(--ink);font-size:25px;line-height:1.3;letter-spacing:-.025em;font-weight:500}
 #visualizations-title{margin:0;color:var(--ink);font-size:20px;line-height:1.3;font-weight:500}
 .section-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+.section-header > :last-child{margin-left:auto}
 #scene-label{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
 .scene-stage{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:10px}
 .scene-stage video{grid-column:2;grid-row:1}
