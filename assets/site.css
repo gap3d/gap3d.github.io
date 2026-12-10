@@ -14,10 +14,11 @@ a:hover{text-decoration:underline}
 a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,.table-wrap:focus-visible{outline:3px solid #86a8c1;outline-offset:4px}
 button,select{font:inherit}
 [hidden]{display:none!important}
-.page{max-width:1000px;margin:auto;padding:0 20px 30px}
-.hero{text-align:center;padding:48px 0 36px;color:#363636}
-.hero h1{max-width:1000px;margin:0 auto 20px;font-size:clamp(25px,3.2vw,32px);line-height:1.17;font-weight:500;letter-spacing:-.022em;text-wrap:balance}
-.authors{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 15px;font-size:20px;line-height:1.5}
+.page{max-width:940px;margin:auto;padding:0 20px 30px}
+.hero{text-align:center;padding:36px 0 26px;color:#363636}
+.hero h1{max-width:1000px;margin:0 auto 20px;font-size:clamp(26px,3.2vw,36px);line-height:1.18;font-weight:400;letter-spacing:-.022em;text-wrap:balance}
+.hero h1 strong{font-weight:700}
+.authors{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 15px;font-size:18px;line-height:1.5}
 .author-block{white-space:nowrap}
 .authors a{color:#245dc1}
 .affiliations{max-width:975px;margin:5px auto 0;font-size:16px;line-height:1.45;color:#505050;text-wrap:balance}
@@ -30,27 +31,32 @@ button,select{font:inherit}
 figure{margin:0}
 video,img{display:block;max-width:100%;height:auto}
 video{width:100%;background:#fff}
-.overview h2,.paper-abstract h2,.method h2{margin-bottom:16px}
+.paper-abstract h2,.method h2{margin-bottom:16px}
 .method img{width:100%}
 .method figure>a{display:block}
 .method figcaption{margin-top:16px;color:var(--body);font-size:1rem;line-height:1.65}
 .overview-teaser video{aspect-ratio:60/19}
-figcaption{margin:9px 0 0;color:var(--muted);font-size:13px;line-height:1.55;text-align:left}
-/* Keep the scene gallery within its parent Results panel. */
-.page > section {
-  padding: 30px;
-  border: 1px solid #e8eaed;
-  border-radius: 30px;
-  background: #f8f9fa;
+figcaption{margin:9px 0 0;color:var(--muted);font-size:14px;line-height:1.55;text-align:left}
+.page > section + section { margin-top: 38px; }
+.page > section > h2:not(.visually-hidden), #bibtex .section-header {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
 }
-.page > section + section { margin-top: 30px; }
 .paper-abstract p{margin:0;line-height:1.7}
 #visualizations{margin-top:32px}
-h2{margin:0;color:var(--ink);font-size:25px;line-height:1.3;letter-spacing:-.025em;font-weight:500}
-#visualizations-title{margin:0;color:var(--ink);font-size:20px;line-height:1.3;font-weight:500}
-.section-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
-.section-header > :last-child{margin-left:auto}
-#scene-label{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+h2{margin:0;text-align:center;color:var(--ink);font-size:25px;line-height:1.3;letter-spacing:-.025em;font-weight:500}
+#visualizations-title{margin:0;text-align:left;color:var(--ink);font-size:20px;line-height:1.3;font-weight:500}
+.section-header {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;
+  gap:12px;
+  margin-bottom:14px;
+}
+.section-header > :first-child{grid-column:2}
+.section-header > :last-child{grid-column:3;justify-self:end}
+#visualizations .section-header{display:flex;flex-wrap:wrap;justify-content:space-between}
+#scene-label{margin-left:auto;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
 .scene-stage{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:10px}
 .scene-stage video{grid-column:2;grid-row:1}
 .scene-stage:has(.scene-arrow[hidden]) video{grid-column:1 / -1}
@@ -64,7 +70,7 @@ h2{margin:0;color:var(--ink);font-size:25px;line-height:1.3;letter-spacing:-.025
 #scene-height-note{display:inline}
 #scene-height-note a{margin-left:0}
 .scene-player video{border-radius:4px}
-.scene-player figcaption{font-size:12.5px}
+.scene-player figcaption{font-size:14px}
 .scene-player figcaption a{white-space:nowrap;margin-left:5px}
 .video-status{margin:9px 0 0;color:var(--muted);font-size:13px}
 .table-wrap{overflow-x:auto;max-width:100%;margin-top:14px}
@@ -75,7 +81,10 @@ h2{margin:0;color:var(--ink);font-size:25px;line-height:1.3;letter-spacing:-.025
 .copy-button:hover{background:var(--soft)}
 pre{margin:0;color:#3c4d5c;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 footer{margin-top:35px;padding-top:20px;border-top:1px solid var(--rule);color:var(--muted);font-size:12px;text-align:center}
-@media(max-width:720px){.hero{padding:32px 0 28px}.authors{font-size:17px;gap:2px 10px}.affiliations{font-size:14px}.venue{font-size:16px}.resource-link{min-height:44px}.paper-abstract p{font-size:15px}#visualizations{margin-top:24px}h2{font-size:23px}.section-header{gap:10px}.scene-stage{position:relative;display:block}.scene-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:1;width:36px;height:44px;border-radius:6px;background:rgba(255,255,255,.94)}#scene-prev{left:0}#scene-next{right:0}#scene-label{font-size:12px}.scene-player figcaption,figcaption{font-size:12px}pre{font-size:11px}}
-@media(max-width:600px){.page{padding:0 15px 24px}.page > section{padding:20px;border-radius:20px}}
-@media(max-width:400px){.section-header{flex-wrap:wrap}}
+@media(max-width:720px){.hero{padding:32px 0 28px}.authors{font-size:17px;gap:2px 10px}.affiliations{font-size:14px}.venue{font-size:16px}.resource-link{min-height:44px}.paper-abstract p{font-size:15px}#visualizations{margin-top:24px}h2{font-size:23px}.section-header{gap:10px}.scene-stage{position:relative;display:block}.scene-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:1;width:36px;height:44px;border-radius:6px;background:rgba(255,255,255,.94)}#scene-prev{left:0}#scene-next{right:0}#scene-label{font-size:12px}.scene-player figcaption,figcaption{font-size:14px}pre{font-size:11px}}
+@media(max-width:600px){.page{padding:0 15px 24px}.page > section + section{margin-top:29px}}
+@media(max-width:580px){
+  .section-header{grid-template-columns:1fr;gap:6px}
+  .section-header > :first-child,.section-header > :last-child{grid-column:1;justify-self:center}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
