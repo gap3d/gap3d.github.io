@@ -1,8 +1,16 @@
 {
   "scenes": [
     {
-      "id": "scene-0268",
-      "label": "scene-0268",
+      "id": "scene-0016",
+      "label": "scene-0016",
+      "verticalExaggeration": 4.5,
+      "occupiedVoxelContext": true,
+      "contextSource": "gt",
+      "heightFieldsIncluded": true
+    },
+    {
+      "id": "scene-0035",
+      "label": "scene-0035",
       "verticalExaggeration": 4.5,
       "occupiedVoxelContext": true,
       "contextSource": "gt",
@@ -17,8 +25,8 @@
       "heightFieldsIncluded": true
     },
     {
-      "id": "scene-0016",
-      "label": "scene-0016",
+      "id": "scene-0268",
+      "label": "scene-0268",
       "verticalExaggeration": 4.5,
       "occupiedVoxelContext": true,
       "contextSource": "gt",
@@ -27,14 +35,6 @@
     {
       "id": "scene-0553",
       "label": "scene-0553",
-      "verticalExaggeration": 4.5,
-      "occupiedVoxelContext": true,
-      "contextSource": "gt",
-      "heightFieldsIncluded": true
-    },
-    {
-      "id": "scene-0035",
-      "label": "scene-0035",
       "verticalExaggeration": 4.5,
       "occupiedVoxelContext": true,
       "contextSource": "gt",

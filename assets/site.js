@@ -26,11 +26,11 @@
   }
   respectMotion();
   if (motion && motion.addEventListener) motion.addEventListener("change", respectMotion);
-  var scenes = ["scene-0268", "scene-0103", "scene-0016", "scene-0553", "scene-0035"].map(function (id) {
+  var scenes = ["scene-0016", "scene-0035", "scene-0103", "scene-0268", "scene-0553"].map(function (id) {
     return {id:id, label:id, verticalExaggeration:4.5, occupiedVoxelContext:true,
       contextSource:"gt", heightFieldsIncluded:true};
   });
-  var selectedId = "scene-0268";
+  var selectedId = scenes[0].id;
   var currentUrl = video ? new URL(video.getAttribute("src"), document.baseURI).href : "";
   var resumeAfterLoad = false;
   function setStatus(message) {
@@ -68,7 +68,9 @@
     scale.hidden = !(typeof value === "number" && Number.isFinite(value) && value > 0);
     scale.textContent = scale.hidden ? "" : "Vertical aspect: " + value + "×.";
     heightNote.hidden = scene.heightFieldsIncluded !== false;
-    heightLink.href = "assets/scenes/" + scene.id + "/" + scene.id + "-height-fields.mp4";
+    if (!heightNote.hidden) {
+      heightLink.href = "assets/scenes/" + scene.id + "/" + scene.id + "-height-fields.mp4";
+    }
   }
   function selectScene(scene) {
     if (!scene) return;
@@ -123,7 +125,7 @@
       });
       if (!valid.length) return;
       var focused = picker.contains(document.activeElement) ? document.activeElement.dataset.scene : null;
-      scenes = valid;
+      scenes = valid.sort(function (a, b) { return a.id.localeCompare(b.id); });
       buildPicker();
       if (focused) {
         var choice = picker.querySelector('[data-scene="' + focused + '"]');

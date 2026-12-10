@@ -14,7 +14,7 @@ and reduced-motion preferences are supported.
 Upload each scene's video and poster to `assets/scenes/<scene_name>/` as
 `<scene_name>.mp4` and `<scene_name>-poster.webp`. Register only uploaded
 scenes in `assets/scenes/scenes.json`. Scene IDs have the form `scene-0268`.
-Registry order determines previous/next arrow navigation.
+The scene picker and arrows follow ascending scene numbers.
 
 The five current clips use ground-truth occupancy context, 4.5× vertical aspect,
 and one height map per learned plane in each main video. Include the height map
