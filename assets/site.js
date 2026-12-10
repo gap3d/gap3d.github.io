@@ -138,19 +138,27 @@
 
   var copy = document.getElementById("copy-bibtex");
   var citation = document.getElementById("citation");
-  if (copy && citation) copy.addEventListener("click", function () {
+  var copyStatus = document.getElementById("copy-status");
+  var resetCopyIcon;
+  if (copy && citation && copyStatus) copy.addEventListener("click", function () {
+    clearTimeout(resetCopyIcon);
+    copy.classList.remove("is-copied");
+    copyStatus.textContent = "";
     function selectCitation() {
       var range = document.createRange();
       range.selectNodeContents(citation);
       var selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      copy.textContent = "Select & copy";
+      copyStatus.classList.remove("visually-hidden");
+      copyStatus.textContent = "Citation selected. Use your device’s Copy command.";
     }
     if (!navigator.clipboard || !navigator.clipboard.writeText) { selectCitation(); return; }
     navigator.clipboard.writeText(citation.textContent).then(function () {
-      copy.textContent = "Copied";
-      setTimeout(function () { copy.textContent = "Copy BibTeX"; }, 1800);
+      copy.classList.add("is-copied");
+      copyStatus.classList.add("visually-hidden");
+      copyStatus.textContent = "BibTeX copied.";
+      resetCopyIcon = setTimeout(function () { copy.classList.remove("is-copied"); }, 1800);
     }).catch(selectCitation);
   });
 }());
