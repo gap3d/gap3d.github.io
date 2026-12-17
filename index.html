@@ -3,30 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="GAP3D: Geometry-Aware Adaptive Planar Representations for 3D Occupancy Prediction. IEEE Robotics and Automation Letters (RA-L), 2027.">
+<meta name="description" content="GAP3D: Geometry-Aware Adaptive Planar Representations for 3D Occupancy Prediction. IEEE Robotics and Automation Letters (RA-L) 2026.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="GAP3D: Geometry-Aware Adaptive Planar Representations">
-<meta property="og:description" content="Scene-adaptive vertical feature support for camera-based 3D occupancy prediction.">
+<meta property="og:description" content="GAP3D learns how high to place features at each location in a scene to predict 3D occupancy from camera images.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gap3d.github.io/assets/fig2_framework.webp">
 <link rel="canonical" href="https://gap3d.github.io/">
 <link rel="preload" href="assets/fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=20261210-copy-icon">
 <title>GAP3D — Geometry-Aware Adaptive Planar Representations</title>
+<link rel="stylesheet" href="assets/overview.css">
+<link rel="icon" href="assets/gap3d.svg">
+<link rel="stylesheet" href="assets/camera.css?v=compact1">
+<script defer src="assets/camera.js?v=overview4"></script>
+<script defer src="assets/method.js?v=upper1"></script>
 </head>
 <body>
+<a class="skip-link" href="#overview">Skip to overview</a>
 <main class="page" id="top">
 <header class="hero">
-  <h1><strong>GAP3D</strong>: Geometry-Aware Adaptive Planar Representations <span class="title-ending">for 3D Occupancy Prediction</span></h1>
+  <h1><strong><img src="assets/gap3d.svg" alt="" width="42" height="42">GAP3D</strong>: <span class="keep">Geometry-Aware</span> Adaptive Planar Representations <span class="title-ending">for 3D Occupancy Prediction</span></h1>
   <div class="authors" aria-label="Authors">
     <span class="author-block"><a href="https://hong753.github.io/">Hongjung Lee</a>,</span>
     <span class="author-block"><a href="https://choonsik93.github.io/">Jaegoo Choy</a>,</span>
     <span class="author-block"><a href="https://howoongjun.github.io/">Howoong Jun</a>,</span>
-    <span class="author-block">Jeongwoo Oh,</span>
-    <span class="author-block">Songhwai Oh</span>
+    <span class="author-block"><a href="https://rllab.snu.ac.kr/people/jeong-woo-oh">Jeongwoo Oh</a>,</span>
+    <span class="author-block"><a href="https://rllab.snu.ac.kr/people/songhwai-oh">Songhwai Oh</a></span>
   </div>
   <p class="affiliations">Seoul National University · Sequor Robotics</p>
-  <p class="venue">IEEE Robotics and Automation Letters (RA-L), 2027</p>
+  <p class="venue">IEEE Robotics and Automation Letters (RA-L) 2026</p>
   <nav class="hero-actions" aria-label="Paper resources">
     <a class="resource-link" href="https://doi.org/10.1109/LRA.2026.3752257">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
@@ -45,76 +51,184 @@
 
 <section class="overview" id="overview" aria-labelledby="overview-title">
   <h2 class="visually-hidden" id="overview-title">Overview</h2>
-  <figure class="overview-teaser">
-    <video id="pipeline-teaser" autoplay muted loop playsinline controls preload="metadata" poster="assets/video/gap3d-pipeline-poster.png?v=20261209-bev-column" width="1920" height="608" aria-label="GAP3D overview showing camera images, one selected BEV grid cell across the adaptive planes, its voxel column filling from bottom to top by height-dependent splatting, and semantic occupancy">
-      <source src="assets/video/gap3d-pipeline.mp4?v=20261209-bev-column" type="video/mp4">
-      <a href="assets/video/gap3d-pipeline.mp4">Watch the GAP3D pipeline animation.</a>
-    </video>
-    <figcaption>The highlighted bird’s-eye-view (BEV) cell fixes the horizontal location (u, v). At that location, each plane contributes a feature to the same voxel column. Each colored segment shows a plane’s share at that height. GAP3D performs this operation at every BEV cell.</figcaption>
+  <figure class="filmstrip" id="gap-overview">
+    <div class="ov-stage">
+      <video id="gap-film" muted playsinline controls preload="auto" width="1584" height="720" poster="assets/video/orbit-wide.webp" aria-label="GAP3D overview with adaptive planes, voxel features and predicted occupancy" aria-describedby="ov-summary">
+        <source media="(max-width:640px)" src="assets/video/orbit-mobile.mp4" type="video/mp4">
+        <source src="assets/video/orbit-wide.mp4" type="video/mp4">
+        <a href="assets/video/orbit-wide.mp4">Watch the GAP3D overview</a>
+      </video>
+      <p class="visually-hidden" id="ov-summary">The animation illustrates how adaptive planes organize image features according to scene geometry. GAP3D maps the features to a 3D grid to predict semantic occupancy.</p>
+      <p class="narration" id="ov-message" aria-live="off">GAP3D predicts 3D occupancy from camera images.</p>
+      <div class="ov-controls" hidden>
+        <button class="ov-icon" type="button" id="ov-play" aria-label="Play overview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ov-start" d="M6 4.4a.8.8 0 0 1 1.2-.7l13 7.6a.8.8 0 0 1 0 1.4l-13 7.6a.8.8 0 0 1-1.2-.7z"/><path class="ov-pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+        </button>
+        <input id="ov-seek" type="range" min="0" max="13" value="0" step="0.01" aria-label="Overview playback position">
+        <span class="ov-time" aria-hidden="true">0:00 / 0:13</span>
+        <button class="ov-icon" type="button" id="ov-full" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6M9 21H3v-6"/></svg></button>
+      </div>
+    </div>
+    <p id="ov-error" hidden role="status">Video unavailable. <a href="assets/video/orbit-wide.mp4">Open the MP4</a></p>
   </figure>
 </section>
 
 <section class="paper-abstract" id="abstract" aria-labelledby="abstract-title">
   <h2 id="abstract-title">Abstract</h2>
-  <p>Reliable 3D occupancy prediction is essential for mobile robots and autonomous vehicles, where navigation and collision avoidance require reasoning about occupied and free space in the surrounding environment. Existing methods typically use dense voxel grids, compact feature maps, or sparse 3D representations, but driving scenes exhibit strongly non-uniform geometry along the vertical axis. We propose Geometry-Aware Adaptive Planar Representations (GAP3D), a structured representation that preserves regular horizontal coverage while adapting its vertical feature support to the observed scene. GAP3D constructs a small set of adaptive planes whose heights vary with the observed scene geometry, allowing vertical feature support to be allocated where it is most informative. Geometry-aware splatting then maps the resulting plane features into a fixed dense occupancy volume using Gaussian weights determined by their learned heights and spreads. This enables the intermediate representation to redistribute its limited vertical support according to scene geometry while retaining regular horizontal structure. GAP3D achieves 42.8 RayIoU on Occ3D-nuScenes at 9.0 FPS on an NVIDIA A100, outperforming the compared methods, and obtains strong results on SurroundOcc and OpenOccupancy. Controlled ablations further isolate the contributions of adaptive plane placement and geometry-aware splatting.</p>
+  <p>Reliable 3D occupancy prediction is essential for mobile robots and autonomous vehicles, where navigation and collision avoidance require reasoning about occupied and free space in the surrounding environment. Existing methods typically use dense voxel grids, compact feature maps, or sparse 3D representations, but driving scenes exhibit strongly non-uniform geometry along the vertical axis.</p>
+  <p>We propose Geometry-Aware Adaptive Planar Representations (GAP3D), a structured representation that preserves regular horizontal coverage while adapting its vertical feature support to the observed scene. GAP3D constructs a small set of adaptive planes whose heights vary with the observed scene geometry, allowing vertical feature support to be allocated where it is most informative. Geometry-aware splatting then maps the resulting plane features into a fixed dense occupancy volume using Gaussian weights determined by their learned heights and spreads. This enables the intermediate representation to redistribute its limited vertical support according to scene geometry while retaining regular horizontal structure.</p>
+  <p>GAP3D achieves 42.8 RayIoU on Occ3D-nuScenes at 9.0 FPS on an NVIDIA A100, outperforming the compared methods, and obtains strong results on SurroundOcc and OpenOccupancy. Controlled ablations further isolate the contributions of adaptive plane placement and geometry-aware splatting.</p>
 </section>
 
 <section class="method" id="method" aria-labelledby="method-title">
   <h2 id="method-title">Method</h2>
-  <figure>
-    <a href="assets/fig2_framework.webp" aria-label="Open Figure 2 at full resolution">
-      <img src="assets/fig2_framework.webp" width="1916" height="821" loading="lazy" alt="GAP3D predicts plane heights from the bottom up at each horizontal location. At each voxel height, Gaussian weights determine how much each plane contributes.">
+  <figure class="network" id="architecture" aria-label="GAP3D network architecture">
+    <a class="framework" id="framework" href="assets/method/framework.svg?v=compact1" title="Enlarge network architecture" aria-label="Enlarge the GAP3D network architecture">
+      <img src="assets/method/framework.svg?v=compact1" width="1500" height="640" alt="Multi-view image features feed four adaptive planes at each of three resolutions. Geometry-aware splatting maps the plane features to 16 voxel heights. The decoder maps fused voxel features to a 200 × 200 × 16 semantic occupancy grid.">
+      <canvas id="plane-figure" width="720" height="420" role="img" aria-label="Adaptive planes in the highlighted column"></canvas>
+      <canvas id="affinity-figure" width="450" height="420" aria-hidden="true"></canvas>
+      <canvas id="voxel-figure" width="450" height="420" role="img" aria-label="Voxel features and the selected height"></canvas>
     </a>
-    <figcaption><strong>Adaptive plane placement</strong> builds an ordered set of feature planes from the bottom up. At each horizontal location, image features sampled at one plane help predict how far above it to place the next. For each voxel in the same column, <strong>geometry-aware splatting</strong> combines the plane features using Gaussian weights centered at the plane heights, each with a learned vertical spread.</figcaption>
+    <figcaption class="visually-hidden">The intermediate representations are schematic. The controls below update the highlighted column and voxel in the first row.</figcaption>
+  </figure>
+  <dialog id="framework-zoom" aria-label="Enlarged GAP3D network architecture">
+    <button type="button" aria-label="Close enlarged view" autofocus>×</button>
+    <div class="framework-scroll" tabindex="0" role="region" aria-label="Network architecture"></div>
+  </dialog>
+  <section class="method-part" id="placement" aria-labelledby="placement-title">
+    <div class="method-copy">
+      <h3 id="placement-title">Adaptive plane placement</h3>
+      <p>At each cell <math><mrow><mo lspace="0" rspace="0">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo lspace="0" rspace="0">)</mo></mrow></math>, an MLP predicts what fraction of the remaining vertical range to allocate to plane <math><mi>i</mi></math>. Stick-breaking keeps the planes ordered.</p>
+      <div class="equation" id="eq-3">
+        <div class="expression">
+          <math display="block" aria-label="The allocation ratio for plane i is the sigmoid of the MLP applied to its input query, between zero and one."><msubsup><mi>r</mi><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><mrow><mo lspace="0" rspace="0">(</mo><mi>i</mi><mo lspace="0" rspace="0">)</mo></mrow></msubsup><mo>=</mo><mi>σ</mi><mrow><mo lspace="0" rspace="0">(</mo><msub><mi>f</mi><mi>θ</mi></msub><mrow><mo lspace="0" rspace="0">(</mo><msubsup><mover accent="true"><mrow><mi>𝐞</mi><mspace height=".60em"/></mrow><mo stretchy="true">~</mo></mover><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><mrow><mo lspace="0" rspace="0">(</mo><mi>i</mi><mo lspace="0" rspace="0">)</mo></mrow></msubsup><mo lspace="0" rspace="0">)</mo></mrow><mo lspace="0" rspace="0">)</mo></mrow><mo>∈</mo><mrow><mo lspace="0" rspace="0">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo lspace="0" rspace="0">)</mo></mrow></math>
+        </div>
+        <span class="eq-number">(3)</span>
+      </div>
+      <div class="equation" id="eq-4">
+        <div class="expression">
+          <math display="block" aria-label="The normalized height increment is the allocation ratio times the product of one minus each preceding ratio."><mi mathvariant="normal">Δ</mi><msubsup><mover accent="true"><mrow><mi>h</mi><mspace height=".84em"/></mrow><mo stretchy="true">¯</mo></mover><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><mrow><mo lspace="0" rspace="0">(</mo><mi>i</mi><mo lspace="0" rspace="0">)</mo></mrow></msubsup><mo>=</mo><msubsup><mi>r</mi><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><mrow><mo lspace="0" rspace="0">(</mo><mi>i</mi><mo lspace="0" rspace="0">)</mo></mrow></msubsup><munder><mo>∏</mo><mrow><mi>j</mi><mo>&lt;</mo><mi>i</mi></mrow></munder><mrow><mo lspace="0" rspace="0">(</mo><mn>1</mn><mo>−</mo><msubsup><mi>r</mi><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><mrow><mo lspace="0" rspace="0">(</mo><mi>j</mi><mo lspace="0" rspace="0">)</mo></mrow></msubsup><mo lspace="0" rspace="0">)</mo></mrow><mo>,</mo></math>
+          <math display="block" aria-label="The normalized height is the sum of all increments through plane i."><msubsup><mover accent="true"><mrow><mi>h</mi><mspace height=".84em"/></mrow><mo stretchy="true">¯</mo></mover><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><mrow><mo lspace="0" rspace="0">(</mo><mi>i</mi><mo lspace="0" rspace="0">)</mo></mrow></msubsup><mo>=</mo><munder><mo>∑</mo><mrow><mi>k</mi><mo>≤</mo><mi>i</mi></mrow></munder><mi mathvariant="normal">Δ</mi><msubsup><mover accent="true"><mrow><mi>h</mi><mspace height=".84em"/></mrow><mo stretchy="true">¯</mo></mover><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><mrow><mo lspace="0" rspace="0">(</mo><mi>k</mi><mo lspace="0" rspace="0">)</mo></mrow></msubsup></math>
+        </div>
+        <span class="eq-number">(4)</span>
+      </div>
+      <div class="equation" id="eq-5">
+        <div class="expression">
+          <math display="block" aria-label="The physical height is the minimum height plus the normalized height times the vertical range."><msubsup><mi>h</mi><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><mrow><mo lspace="0" rspace="0">(</mo><mi>i</mi><mo lspace="0" rspace="0">)</mo></mrow></msubsup><mo>=</mo><msub><mi>z</mi><mi>min</mi></msub><mo>+</mo><msubsup><mover accent="true"><mrow><mi>h</mi><mspace height=".84em"/></mrow><mo stretchy="true">¯</mo></mover><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><mrow><mo lspace="0" rspace="0">(</mo><mi>i</mi><mo lspace="0" rspace="0">)</mo></mrow></msubsup><mrow><mo lspace="0" rspace="0">(</mo><msub><mi>z</mi><mi>max</mi></msub><mo>−</mo><msub><mi>z</mi><mi>min</mi></msub><mo lspace="0" rspace="0">)</mo></mrow></math>
+        </div>
+        <span class="eq-number">(5)</span>
+      </div>
+      <p>Image features sampled at the new anchor refine the query for the next plane.</p>
+      <div class="equation" id="eq-6">
+        <div class="expression">
+          <math display="block" aria-label="The input to plane i plus one is the refined query of plane i."><msubsup><mover accent="true"><mrow><mi>𝐞</mi><mspace height=".60em"/></mrow><mo stretchy="true">~</mo></mover><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><mrow><mo lspace="0" rspace="0">(</mo><mi>i</mi><mo>+</mo><mn>1</mn><mo lspace="0" rspace="0">)</mo></mrow></msubsup><mo>=</mo><msubsup><mi>𝐞</mi><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><mrow><mo lspace="0" rspace="0">(</mo><mi>i</mi><mo lspace="0" rspace="0">)</mo></mrow></msubsup></math>
+        </div>
+        <span class="eq-number">(6)</span>
+      </div>
+    </div>
+    <figure class="method-example" aria-labelledby="placement-title" hidden>
+      <svg id="stick-figure" viewBox="0 0 500 246" role="img" aria-label="Four successive cuts in a vertical stick. The gray interval shrinks after each cut."></svg>
+      <figcaption>
+        <label for="plane-ratio">Plane 2 ratio <math><msubsup><mi>r</mi><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><mrow><mo lspace="0" rspace="0">(</mo><mn>2</mn><mo lspace="0" rspace="0">)</mo></mrow></msubsup></math></label>
+        <input type="range" id="plane-ratio" min="5" max="70" value="25" step="1">
+        <output for="plane-ratio" id="ratio-value">25%</output>
+        <span class="method-calc steps">
+          <span><math><mi mathvariant="normal">Δ</mi><msubsup><mover accent="true"><mrow><mi>h</mi><mspace height=".84em"/></mrow><mo stretchy="true">¯</mo></mover><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><mrow><mo lspace="0" rspace="0">(</mo><mn>2</mn><mo lspace="0" rspace="0">)</mo></mrow></msubsup><mo>=</mo><mn id="fraction-term">0.25</mn><mo>×</mo><mrow><mo lspace="0" rspace="0">(</mo><mn>1</mn><mo>−</mo><mn>0.20</mn><mo lspace="0" rspace="0">)</mo></mrow><mo>=</mo><mn id="increment-result">0.20</mn></math></span>
+          <span><math><msubsup><mover accent="true"><mrow><mi>h</mi><mspace height=".84em"/></mrow><mo stretchy="true">¯</mo></mover><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><mrow><mo lspace="0" rspace="0">(</mo><mn>2</mn><mo lspace="0" rspace="0">)</mo></mrow></msubsup><mo>=</mo><mn>0.20</mn><mo>+</mo><mn id="increment-term">0.20</mn><mo>=</mo><mn id="height-result">0.40</mn></math></span>
+        </span>
+      </figcaption>
+    </figure>
+  </section>
+  <section class="method-part" id="splatting" aria-labelledby="splatting-title">
+    <div class="method-copy">
+      <h3 id="splatting-title">Geometry-aware splatting</h3>
+      <p>At normalized voxel height <math><msub><mi>z</mi><mi>d</mi></msub></math>, GAP3D weights each plane feature according to the plane’s distance from the voxel and its learned spread.</p>
+      <div class="equation" id="eq-7">
+        <div class="expression">
+          <math display="block" aria-label="The Gaussian affinity depends on the difference between the normalized voxel height and the normalized plane height, scaled by the learned spread."><msubsup><mi>a</mi><mrow><mi>d</mi><mo>,</mo><mi>u</mi><mo>,</mo><mi>v</mi></mrow><mrow><mo lspace="0" rspace="0">(</mo><mi>i</mi><mo lspace="0" rspace="0">)</mo></mrow></msubsup><mo>=</mo><mi>exp</mi><mrow><mo lspace="0" rspace="0">(</mo><mo>−</mo><mfrac><mrow><msup><mrow><mo lspace="0" rspace="0">(</mo><msub><mi>z</mi><mi>d</mi></msub><mo>−</mo><msubsup><mover accent="true"><mrow><mi>h</mi><mspace height=".84em"/></mrow><mo stretchy="true">¯</mo></mover><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><mrow><mo lspace="0" rspace="0">(</mo><mi>i</mi><mo lspace="0" rspace="0">)</mo></mrow></msubsup><mo lspace="0" rspace="0">)</mo></mrow><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mrow><mo lspace="0" rspace="0">(</mo><msubsup><mi>σ</mi><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><mrow><mo lspace="0" rspace="0">(</mo><mi>i</mi><mo lspace="0" rspace="0">)</mo></mrow></msubsup><mo lspace="0" rspace="0">)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mo lspace="0" rspace="0">)</mo></mrow></math>
+        </div>
+        <span class="eq-number">(7)</span>
+      </div>
+      <div class="equation" id="eq-8">
+        <div class="expression">
+          <math display="block" aria-label="Normalize each affinity by the sum over all K planes plus epsilon."><msubsup><mi>w</mi><mrow><mi>d</mi><mo>,</mo><mi>u</mi><mo>,</mo><mi>v</mi></mrow><mrow><mo lspace="0" rspace="0">(</mo><mi>i</mi><mo lspace="0" rspace="0">)</mo></mrow></msubsup><mo>=</mo><mfrac><mrow><msubsup><mi>a</mi><mrow><mi>d</mi><mo>,</mo><mi>u</mi><mo>,</mo><mi>v</mi></mrow><mrow><mo lspace="0" rspace="0">(</mo><mi>i</mi><mo lspace="0" rspace="0">)</mo></mrow></msubsup></mrow><mrow><msubsup><mo movablelimits="false">∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></msubsup><msubsup><mi>a</mi><mrow><mi>d</mi><mo>,</mo><mi>u</mi><mo>,</mo><mi>v</mi></mrow><mrow><mo lspace="0" rspace="0">(</mo><mi>j</mi><mo lspace="0" rspace="0">)</mo></mrow></msubsup><mo>+</mo><mi>ε</mi></mrow></mfrac></math>
+        </div>
+        <span class="eq-number">(8)</span>
+      </div>
+      <div class="equation" id="eq-9">
+        <div class="expression">
+          <math display="block" aria-label="The voxel feature is the weighted sum of the plane features at this cell."><msub><mi>𝐕</mi><mrow><mi>d</mi><mo>,</mo><mi>u</mi><mo>,</mo><mi>v</mi></mrow></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover><msubsup><mi>w</mi><mrow><mi>d</mi><mo>,</mo><mi>u</mi><mo>,</mo><mi>v</mi></mrow><mrow><mo lspace="0" rspace="0">(</mo><mi>i</mi><mo lspace="0" rspace="0">)</mo></mrow></msubsup><msubsup><mi>𝐟</mi><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><mrow><mo lspace="0" rspace="0">(</mo><mi>i</mi><mo lspace="0" rspace="0">)</mo></mrow></msubsup></math>
+        </div>
+        <span class="eq-number">(9)</span>
+      </div>
+    </div>
+    <figure class="method-example" aria-labelledby="splatting-title" hidden>
+      <svg id="splat-figure" viewBox="0 0 500 246" role="img" aria-label="A horizontal line samples four Gaussian curves at one voxel height. The bars give the normalized weights of the four plane features."></svg>
+      <figcaption>
+        <label for="voxel-level">Voxel height <math><msub><mi>z</mi><mi>d</mi></msub></math></label>
+        <input type="range" id="voxel-level" min="0" max="15" value="8" step="1">
+        <output for="voxel-level" id="level-value">0.53</output>
+        <span class="method-calc plane-terms">
+          <span><math><msub><mi>𝐕</mi><mrow><mi>d</mi><mo>,</mo><mi>u</mi><mo>,</mo><mi>v</mi></mrow></msub><mo>≈</mo><mn class="plane-weight">0.01</mn><mspace width=".14em"/><msubsup><mi>𝐟</mi><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><mrow><mo lspace="0" rspace="0">(</mo><mn>1</mn><mo lspace="0" rspace="0">)</mo></mrow></msubsup><mo>+</mo><mn class="plane-weight">0.44</mn><mspace width=".14em"/><msubsup><mi>𝐟</mi><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><mrow><mo lspace="0" rspace="0">(</mo><mn>2</mn><mo lspace="0" rspace="0">)</mo></mrow></msubsup></math></span>
+          <span><math><mo>+</mo><mn class="plane-weight">0.49</mn><mspace width=".14em"/><msubsup><mi>𝐟</mi><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><mrow><mo lspace="0" rspace="0">(</mo><mn>3</mn><mo lspace="0" rspace="0">)</mo></mrow></msubsup><mo>+</mo><mn class="plane-weight">0.06</mn><mspace width=".14em"/><msubsup><mi>𝐟</mi><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><mrow><mo lspace="0" rspace="0">(</mo><mn>4</mn><mo lspace="0" rspace="0">)</mo></mrow></msubsup></math></span>
+        </span>
+      </figcaption>
+    </figure>
+  </section>
+</section>
+
+<section id="visualizations" aria-labelledby="gallery-title">
+  <h2 id="gallery-title">Qualitative Results</h2>
+  <div class="switches drive-picker" role="group" aria-label="Choose a scene" hidden><button type="button" data-id="0016" aria-label="Scene 0016" aria-pressed="true"><span class="scene-name">Scene <span>0016</span></span><span class="thumb"><img src="assets/scenes/scene-0016/scene-0016-poster.webp?v=gt-layer65" width="1920" height="1200" loading="lazy" alt=""></span></button>
+    <button type="button" data-id="0035" aria-label="Scene 0035" aria-pressed="false"><span class="scene-name">Scene <span>0035</span></span><span class="thumb"><img src="assets/scenes/scene-0035/scene-0035-poster.webp?v=gt-layer65" width="1920" height="1200" loading="lazy" alt=""></span></button>
+    <button type="button" data-id="0103" aria-label="Scene 0103" aria-pressed="false"><span class="scene-name">Scene <span>0103</span></span><span class="thumb"><img src="assets/scenes/scene-0103/scene-0103-poster.webp?v=gt-layer65" width="1920" height="1200" loading="lazy" alt=""></span></button>
+    <button type="button" data-id="0268" aria-label="Scene 0268" aria-pressed="false"><span class="scene-name">Scene <span>0268</span></span><span class="thumb"><img src="assets/scenes/scene-0268/scene-0268-poster.webp?v=gt-layer65" width="1920" height="1200" loading="lazy" alt=""></span></button>
+    <button type="button" data-id="0553" aria-label="Scene 0553" aria-pressed="false"><span class="scene-name">Scene <span>0553</span></span><span class="thumb"><img src="assets/scenes/scene-0553/scene-0553-poster.webp?v=gt-layer65" width="1920" height="1200" loading="lazy" alt=""></span></button>
+    </div>
+  <figure class="drive">
+    <div class="drive-stage">
+      <div class="switches views" role="group" aria-label="Scene view" hidden><button type="button" data-view="0" aria-pressed="true">All views</button><button type="button" data-view="1" aria-pressed="false">Occupancy</button><button type="button" data-view="2" aria-pressed="false">Planes</button><button type="button" data-view="3" aria-pressed="false">Heights</button><button type="button" data-view="4" aria-pressed="false">Cameras</button></div>
+      <div class="frame">
+        <video width="1920" height="1200" id="drive-video" muted controls playsinline loop preload="metadata" src="assets/scenes/scene-0016/scene-0016.mp4?v=gt-layer65" poster="assets/scenes/scene-0016/scene-0016-poster.webp?v=gt-layer65" aria-label="Scene 0016, all views"></video>
+        <canvas id="detail" width="1536" height="960" role="img" aria-label="Selected view" hidden></canvas>
+      </div>
+      <div class="drive-controls" hidden>
+        <button type="button" class="play-drive" aria-label="Play scene" title="Play scene"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path class="start" d="M6.5 4.9a1 1 0 0 1 1.5-.8l12 7.1a1 1 0 0 1 0 1.7L8 20a1 1 0 0 1-1.5-.9Z"/><path class="pause" d="M5.5 4h4.4v16H5.5zm8.6 0h4.4v16h-4.4z"/></svg></button>
+        <input type="range" class="drive-seek" title="Scene playback position" min="0" max="20" value="0" step="0.1" aria-label="Scene playback position">
+        <span class="drive-time">0:00 / 0:20</span>
+        <button class="expand" type="button" title="Full screen" aria-label="Full screen"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+      </div>
+      <p id="drive-error" role="status" hidden>Video unavailable. Try opening the original sequence.</p>
+    </div>
+    <figcaption>
+     <span class="visually-hidden" id="current-drive" aria-live="polite">Scene 0016</span>
+     <span id="drive-copy">Colored lines show the learned planes. Gray points show visible ground truth. Heights are scaled by 4.5×.</span>
+     <a id="open-drive" href="assets/scenes/scene-0016/scene-0016.mp4?v=gt-layer65">Open video</a>
+    </figcaption>
   </figure>
 </section>
 
 <section id="results" aria-labelledby="results-title">
-  <h2 id="results-title">Results</h2>
-  <div class="table-wrap" tabindex="0" role="region" aria-label="Table I, RayIoU results on Occ3D-nuScenes">
-    <a class="paper-table-image" href="assets/results/table-i-occ3d-nuscenes.png" aria-label="Open Table I at full resolution">
-      <img src="assets/results/table-i-occ3d-nuscenes.png" width="2600" height="1040" loading="lazy" alt="Table I from the GAP3D paper, RayIoU results on Occ3D-nuScenes.">
+  <h2 id="results-title">Quantitative Results</h2>
+  <div class="paper-tables">
+    <a href="assets/results/ral-table-i.png" target="_blank" rel="noopener" title="Open Table I at full resolution">
+      <img alt="Table I. RayIoU on Occ3D-nuScenes. GAP3D with eight frames achieves 42.8 RayIoU at 9.0 FPS." src="assets/results/ral-table-i.png" width="2600" height="1040" loading="lazy">
+    </a>
+    <div class="paired-tables" id="ablation">
+      <a href="assets/results/ral-table-iii.png" target="_blank" rel="noopener" title="Open Table III at full resolution">
+        <img alt="Table III. On Occ3D-nuScenes, GAP3D scores 42.8 RayIoU-Recall, 46.1 RayIoU-Precision and 41.8 RayIoU-Union." src="assets/results/ral-table-iii.png" width="1285" height="615" loading="lazy">
+      </a>
+      <a href="assets/results/ral-table-vii.png" target="_blank" rel="noopener" title="Open Table VII at full resolution">
+        <img alt="Table VII. Representation ablation on Occ3D-nuScenes. Fixed planes with naive lifting score 41.5 RayIoU and 34.5 mIoU. Adaptive placement raises these to 42.1 and 34.8. Adding geometry-aware splatting gives 42.8 and 35.0." src="assets/results/ral-table-vii.png" width="1285" height="495" loading="lazy">
+      </a>
+    </div>
+    <a href="assets/results/ral-table-iv.png" target="_blank" rel="noopener" title="Open Table IV at full resolution">
+      <img alt="Table IV. Class scores on SurroundOcc. GAP3D achieves 24.37% mIoU." src="assets/results/ral-table-iv.png" width="2600" height="800" loading="lazy">
+    </a>
+    <a href="assets/results/ral-table-v.png" target="_blank" rel="noopener" title="Open Table V at full resolution">
+      <img alt="Table V. Class scores on OpenOccupancy. GAP3D achieves 16.0% mIoU." src="assets/results/ral-table-v.png" width="2600" height="800" loading="lazy">
     </a>
   </div>
-  <div class="visually-hidden">
-    <table>
-      <caption>Table I. RayIoU results on Occ3D-nuScenes. (8f) and (16f) denote the number of frames used to predict the semantic occupancy of the current frame. FPS is measured using a single A100 GPU with PyTorch FP32 backend for all experiments. Results are taken from [10], [14] or the respective original papers.</caption>
-      <thead><tr><th scope="col">Method</th><th scope="col">Backbone</th><th scope="col">Input Size</th><th scope="col">RayIoU (%) ↑</th><th scope="col">RayIoU at 1 m (%) ↑</th><th scope="col">RayIoU at 2 m (%) ↑</th><th scope="col">RayIoU at 4 m (%) ↑</th><th scope="col">FPS</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">RenderOcc [9]</th><td>Swin-B</td><td>1408 × 512</td><td>19.5</td><td>13.4</td><td>19.6</td><td>25.5</td><td>-</td></tr>
-        <tr><th scope="row">BEVFormer [23]</th><td>R101</td><td>1600 × 900</td><td>32.4</td><td>26.1</td><td>32.9</td><td>38.0</td><td>3.0</td></tr>
-        <tr><th scope="row">BEVDet-Occ [36]</th><td>R50</td><td>704 × 256</td><td>29.6</td><td>23.6</td><td>30.0</td><td>35.1</td><td>2.6</td></tr>
-        <tr><th scope="row">BEVDet-Occ (8f) [36]</th><td>R50</td><td>704 × 384</td><td>32.6</td><td>26.6</td><td>33.1</td><td>38.2</td><td>0.8</td></tr>
-        <tr><th scope="row">FB-Occ (16f) [26]</th><td>R50</td><td>704 × 256</td><td>33.5</td><td>26.7</td><td>34.1</td><td>39.7</td><td>10.3</td></tr>
-        <tr><th scope="row">SparseOcc-Liu (8f) [13]</th><td>R50</td><td>704 × 256</td><td>34.0</td><td>28.0</td><td>34.7</td><td>39.4</td><td>17.3</td></tr>
-        <tr><th scope="row">SparseOcc-Liu (16f) [13]</th><td>R50</td><td>704 × 256</td><td>35.1</td><td>29.1</td><td>35.8</td><td>40.3</td><td>12.5</td></tr>
-        <tr><th scope="row">Panoptic-FlashOcc (8f) [10]</th><td>R50</td><td>704 × 256</td><td>38.5</td><td>32.8</td><td>39.3</td><td>43.4</td><td>35.6</td></tr>
-        <tr><th scope="row">OPUS-L (8f) [14]</th><td>R50</td><td>704 × 256</td><td>41.2</td><td>34.7</td><td>42.1</td><td>46.7</td><td>7.2</td></tr>
-        <tr><th scope="row">STCOcc (16f) [37]</th><td>R50</td><td>704 × 256</td><td>41.7</td><td>36.2</td><td>42.7</td><td>46.4</td><td>4.4</td></tr>
-        <tr><th scope="row">STCOcc (16f) [37]</th><td>R50</td><td>1408 × 512</td><td>42.1</td><td>36.9</td><td>42.8</td><td>46.7</td><td>-</td></tr>
-        <tr><th scope="row">GAP3D (8f)</th><td>R50</td><td>704 × 256</td><td>42.8</td><td>37.8</td><td>43.7</td><td>46.9</td><td>9.0</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <section id="visualizations" aria-labelledby="visualizations-title">
-    <div class="section-header">
-      <h3 id="visualizations-title">Scene visualizations</h3>
-      <span id="scene-label" aria-live="polite" aria-atomic="true">scene-0016 · 1 / 5</span>
-    </div>
-    <figure class="scene-player" id="scene-gallery">
-      <div class="scene-stage">
-        <button type="button" id="scene-prev" class="scene-arrow" aria-label="Previous scene" aria-controls="scene-video" hidden>&#8249;</button>
-        <video id="scene-video" controls playsinline loop preload="metadata" src="assets/scenes/scene-0016/scene-0016.mp4?v=gt-layer65" poster="assets/scenes/scene-0016/scene-0016-poster.webp?v=gt-layer65" aria-label="GAP3D scene-0016: camera images, occupancy prediction, adaptive planes over ground truth, and per-plane height maps">
-          <a id="scene-fallback" href="assets/scenes/scene-0016/scene-0016.mp4?v=gt-layer65">Watch scene-0016.</a>
-        </video>
-        <button type="button" id="scene-next" class="scene-arrow" aria-label="Next scene" aria-controls="scene-video" hidden>&#8250;</button>
-      </div>
-      <div id="scene-picker" role="group" aria-label="Choose a scene" hidden></div>
-      <p class="video-status" id="scene-status" role="status" aria-live="polite" hidden></p>
-      <figcaption>Colored wireframes show the learned planes. Each height map shows how one plane’s height varies across the scene. <span id="scene-occupancy-context">Gray markers show ground-truth occupied geometry for visualization only.</span> <span id="scene-scale">Vertical aspect: 4.5×.</span> <span id="scene-height-note" hidden>The height fields are available as a <a id="scene-height-link">separate video</a> in this earlier export.</span> <a id="scene-download" href="assets/scenes/scene-0016/scene-0016.mp4?v=gt-layer65">Open video</a></figcaption>
-    </figure>
-  </section>
 </section>
 
 <section id="bibtex" aria-labelledby="bibtex-title">
@@ -146,10 +260,9 @@
   </div>
 </section>
 
-<footer>Seoul National University &nbsp;·&nbsp; Sequor Robotics &nbsp;·&nbsp; <a href="https://doi.org/10.1109/LRA.2026.3752257">IEEE RA-L 2027</a><br>
-  Layout inspired by the <a href="https://research.nvidia.com/labs/sil/projects/neural-harmonic-textures/">Neural Harmonic Textures</a> and <a href="https://d4rt-paper.github.io/">D4RT</a> project pages. Set in <a href="https://fonts.google.com/specimen/Google+Sans">Google Sans</a>.
+<footer>Seoul National University &nbsp;·&nbsp; Sequor Robotics &nbsp;·&nbsp; <a href="https://doi.org/10.1109/LRA.2026.3752257">IEEE RA-L 2026</a><br>
+  Layout inspired by the <a href="https://research.nvidia.com/labs/sil/projects/neural-harmonic-textures/">Neural Harmonic Textures</a> and <a href="https://d4rt-paper.github.io/">D4RT</a> project pages.
 </footer>
 </main>
-<script defer src="assets/site.js?v=20261210-copy-icon"></script>
 </body>
 </html>
